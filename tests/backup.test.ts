@@ -16,13 +16,25 @@ const data: PracticeData = {
     },
   ],
   favorites: [{ key: 'F2L:1', category: 'F2L', caseId: 1, createdAt: 100 }],
+  learning: [
+    {
+      key: 'F2L:1',
+      category: 'F2L',
+      caseId: 1,
+      reviewCount: 2,
+      streak: 1,
+      lastRating: 'good',
+      lastReviewedAt: 100,
+      dueAt: 86400100,
+    },
+  ],
 }
 const valid = createBackup(data, 100)
 describe('版本化備份', () => {
   it('完整往返所有資料', () => expect(parseBackup(JSON.stringify(valid))).toEqual(valid))
   it('拒絕非 JSON 及未知版本', () => {
     expect(() => parseBackup('bad')).toThrow()
-    expect(() => parseBackup(JSON.stringify({ ...valid, version: 3 }))).toThrow()
+    expect(() => parseBackup(JSON.stringify({ ...valid, version: 4 }))).toThrow()
   })
   it('拒絕無對應場次、負時間、重複 ID', () => {
     const solve = data.solves[0]!
@@ -46,7 +58,7 @@ describe('版本化備份', () => {
       ),
     ).toThrow()
   })
-  it('v1 備份可升級為 v2，且不改寫原始時間及 ID', () => {
+  it('v1 備份可升級為 v3，且不改寫原始時間及 ID', () => {
     const solve = {
       id: 'legacy',
       sessionId: 'default',
@@ -65,6 +77,25 @@ describe('版本化備份', () => {
       { ...data.solves[0], inspectionMs: '15' },
     ])
       expect(() => parseBackup(JSON.stringify({ ...valid, solves: [solve] }))).toThrow()
+  })
+  it('v2 舊版保留成績判定，學習進度預設為空', () => {
+    const loaded = parseBackup(JSON.stringify({ ...valid, version: 2 }))
+    expect(loaded.version).toBe(3)
+    expect(loaded.solves).toEqual(valid.solves)
+    expect(loaded.learning).toEqual([])
+  })
+  it('拒絕不合法的學習進度與重複識別碼', () => {
+    const record = valid.learning[0]!
+    for (const learning of [
+      [record, record],
+      [{ ...record, key: 'OLL:1' }],
+      [{ ...record, dueAt: 0 }],
+      [{ ...record, reviewCount: -1 }],
+      [{ ...record, lastRating: 'unknown' }],
+      [{ ...record, streak: 0 }],
+      [{ ...record, lastRating: 'again' }],
+    ])
+      expect(() => parseBackup(JSON.stringify({ ...valid, learning }))).toThrow()
   })
   it('不保留額外欄位', () => {
     const backup = parseBackup(

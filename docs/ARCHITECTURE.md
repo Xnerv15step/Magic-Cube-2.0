@@ -19,23 +19,31 @@ Timer 類別只持有 idle/inspecting/running/stopped 與毫秒數，依賴單�
 
 ## 情境圖與未來動畫擴充
 
-目前 FormulaCard 以靜態圖片顯示案例；公式資料與呈現分離，category + id 作為穩定識別及收藏依據。依作者決定，本輪延後動畫，不引入 cubing.js / Three.js，也不建立暫時無使用者的抽象介面。若未來需要，新增獨立播放器元件，於使用者開啟時才載入；直接接收既有案例資料，額外的起始狀態或動畫呈現資訊使用可選且獨立的資料結構。保留現有靜態圖與降級路徑，不改動 119 筆公式、圖片或收藏主鍵。
+目前 FormulaCard 與 TrainingView 共用 CaseImage，以靜態圖片顯示案例；公式資料與呈現分離，category + id 作為穩定識別及收藏依據。依作者決定，本輪延後動畫，不引入 cubing.js / Three.js，也不建立暫時無使用者的抽象介面。若未來需要，新增獨立播放器元件，於使用者開啟時才載入；直接接收既有案例資料，額外的起始狀態或動畫呈現資訊使用可選且獨立的資料結構。保留現有靜態圖與降級路徑，不改動 119 筆公式、圖片或收藏主鍵。
 
 ## 本地資料
 
-Phase 2 採用原生 IndexedDB，不額外引入 Dexie 或 Pinia。設定仍以 localStorage 儲存 theme、practice-session、inspection-enabled、scramble-length。
+採用原生 IndexedDB，不額外引入 Dexie 或 Pinia。設定仍以 localStorage 儲存 theme、practice-session、inspection-enabled、scramble-length。
 
 | Store     | 主鍵 | 資料                                                                                         |
 | --------- | ---- | -------------------------------------------------------------------------------------------- |
 | sessions  | id   | 場次名稱、建立時間；預設場次 ID 為 default                                                   |
 | solves    | id   | sessionId、durationMs、penalty、inspectionMs、scramble、createdAt；索引 sessionId、createdAt |
+| learning  | key  | category:caseId、reviewCount、streak、lastRating、lastReviewedAt、dueAt；索引 dueAt          |
 | favorites | key  | category:caseId 複合識別、createdAt                                                          |
 
-- `src/db/practiceDb.ts` 管理版本（v2）及交易；v1 升級使用 cursor 補上 penalty: none、inspectionMs: null，其他資料原樣保留，成功以 transaction complete 為準，未來遷移只能修改 upgrade transaction，不清空既有資料。
+- `src/db/practiceDb.ts` 管理版本（v3）及交易；v1 升級使用 cursor 補上 penalty: none、inspectionMs: null，v3 新增 learning store 及 dueAt 索引，其他資料原樣保留，成功以 transaction complete 為準，未來遷移只能修改 upgrade transaction，不清空既有資料。
 - `usePractice` 使用 Vue provide/inject、shallowRef 快照及序列化操作，分頁重新聚焦時更新。資料庫失敗仍可計時，未提交成績放在記憶體待儲存清單，重試保留相同 ID。
-- `services/backup.ts` 驗證外部 JSON 格式版本、欄位、主鍵唯一及成績關聯。合併匯入在單一交易內完成，同 ID 保留本機資料，不覆寫也不清空。新版匯出 v2、支援 v1 舊備份升級；備份資料不包含本地偏好。
+- `services/backup.ts` 驗證外部 JSON 格式版本、欄位、主鍵唯一及成績關聯。合併匯入在單一交易內完成，同 ID 保留本機資料，不覆寫也不清空。新版匯出 v3、支援 v1/v2 舊備份升級；備份資料不包含本地偏好。
 - `services/statistics.ts` 負責有效成績、PB、平均、近期及最佳 Ao5/Ao12；+2 只改計算值，保留原始時間，DNF 可作一個最差值，兩筆以上 DNF 則平均為 DNF。手動判定只更新 penalty 欄位。練習規則參考 WCA A4d、9f8–9f9，不模擬多重罰時、DNS 或完整競賽程序。
 - 列表每次顯示 20 筆，可載入更多；目前資料量預期較小，因此採完整本機快照，必要時再評估索引分頁與增量統計。
+
+## 自評訓練及複習
+
+- TrainingView 與原有公式庫共享靜態情境圖片元件，頁面按需載入。訓練答案以條件渲染隱藏；隨機模式有多個候選時避免立即重複，同 ID 的 F2L/OLL/PLL 以分類區分。
+- services/learning.ts 為純邏輯：指定或隨機選題、收藏/待複習/未練習篩選、分類學習統計與固定間隔排程。連續熟練間隔 1/3/7/14/30/60/90 天；不熟悉 10 分鐘、有點熟悉 1 天，二者均重置 streak。此為自評練習，非公式驗證或標準化記憶模型。
+- 每案例聚合進度、不保存完整逐次歷史。DB 在單一 readwrite transaction 取得最新 progress 再更新，防止跨分頁評分遺失；完成交易後才更新 Vue 快照。儲存失敗顯示錯誤並允許再評，不先顯示成功；同一題成功評分後不能重複點擊，除非重新開始下一次練習。
+- 以瀏覽器時間戳排程，開啟頁面或聚焦時重新檢查，每 15 秒更新待複習數量；不發送背景通知、不使用伺服器。備份相同 key 合併時保留本機進度。
 
 ## 測試與部署
 

@@ -5,11 +5,16 @@ import {
   type PracticeSession,
   type Solve,
   type SolvePenalty,
+  favoriteKey,
+  type LearningProgress,
+  type ReviewRating,
 } from '../types/practice'
+import type { CaseCategory } from '../types/cube'
+import { scheduleReview } from '../services/learning'
 
 const DB_NAME = 'magic-cube-practice'
-const DB_VERSION = 2
-const STORES = ['sessions', 'solves', 'favorites'] as const
+const DB_VERSION = 3
+const STORES = ['sessions', 'solves', 'favorites', 'learning'] as const
 type StoreName = (typeof STORES)[number]
 let connection: Promise<IDBDatabase> | undefined
 
@@ -44,6 +49,11 @@ function open(): Promise<IDBDatabase> {
           cursor.update({ ...cursor.value, penalty: 'none', inspectionMs: null })
           cursor.continue()
         }
+      }
+      if (event.oldVersion < 3) {
+        // 新增獨立學習進度表，不重寫既有收藏或成績。
+        const learning = db.createObjectStore('learning', { keyPath: 'key' })
+        learning.createIndex('dueAt', 'dueAt')
       }
     }
     opening.onblocked = () => {
@@ -101,12 +111,13 @@ async function transaction<T>(
 
 export function readPracticeData(): Promise<PracticeData> {
   return transaction([...STORES], 'readonly', async (tx) => {
-    const [sessions, solves, favorites] = await Promise.all([
+    const [sessions, solves, favorites, learning] = await Promise.all([
       request<PracticeSession[]>(tx.objectStore('sessions').getAll()),
       request<Solve[]>(tx.objectStore('solves').getAll()),
       request<Favorite[]>(tx.objectStore('favorites').getAll()),
+      request<LearningProgress[]>(tx.objectStore('learning').getAll()),
     ])
-    return { sessions, solves, favorites }
+    return { sessions, solves, favorites, learning }
   })
 }
 
@@ -146,12 +157,30 @@ export function saveFavorite(favorite: Favorite, selected: boolean): Promise<unk
   })
 }
 
+/** 在同一讀寫交易取得最新自評並排程，避免不同分頁同時評分覆蓋計數。 */
+export function reviewCase(
+  category: CaseCategory,
+  caseId: number,
+  rating: ReviewRating,
+  now: number,
+): Promise<LearningProgress> {
+  return transaction(['learning'], 'readwrite', async (tx) => {
+    const store = tx.objectStore('learning')
+    const previous = await request<LearningProgress | undefined>(
+      store.get(favoriteKey(category, caseId)),
+    )
+    const progress = scheduleReview(category, caseId, previous, rating, now)
+    await request(store.put(progress))
+    return progress
+  })
+}
+
 /** 合併而不覆蓋本機相同 ID；所有新增在單一交易，錯誤時整批回滾。 */
 export function mergePracticeData(
   data: PracticeData,
-): Promise<{ sessions: number; solves: number; favorites: number }> {
+): Promise<{ sessions: number; solves: number; favorites: number; learning: number }> {
   return transaction([...STORES], 'readwrite', async (tx) => {
-    const counts = { sessions: 0, solves: 0, favorites: 0 }
+    const counts = { sessions: 0, solves: 0, favorites: 0, learning: 0 }
     for (const name of STORES) {
       const store = tx.objectStore(name)
       const keys = new Set(await request(store.getAllKeys()))

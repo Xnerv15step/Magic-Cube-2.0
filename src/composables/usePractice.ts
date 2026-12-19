@@ -17,6 +17,7 @@ import {
   type PracticeData,
   type Solve,
   type SolvePenalty,
+  type ReviewRating,
 } from '../types/practice'
 import type { CaseCategory } from '../types/cube'
 import { readSetting, writeSetting } from '../utils/storage'
@@ -30,7 +31,12 @@ function uid() {
 }
 
 function createPractice() {
-  const data = shallowRef<PracticeData>({ sessions: [DEFAULT_SESSION], solves: [], favorites: [] })
+  const data = shallowRef<PracticeData>({
+    sessions: [DEFAULT_SESSION],
+    solves: [],
+    favorites: [],
+    learning: [],
+  })
   const ready = ref(false)
   const error = ref('')
   const busyCount = ref(0)
@@ -45,6 +51,7 @@ function createPractice() {
       DEFAULT_SESSION,
   )
   const favoriteKeys = computed(() => new Set(data.value.favorites.map((item) => item.key)))
+  const learningByKey = computed(() => new Map(data.value.learning.map((item) => [item.key, item])))
   let tail: Promise<unknown> = Promise.resolve()
 
   function selectSession(id: string) {
@@ -152,6 +159,18 @@ function createPractice() {
       return true
     })
   }
+  function rateCase(category: CaseCategory, caseId: number, rating: ReviewRating) {
+    return enqueue(async () => {
+      const progress = await db.reviewCase(category, caseId, rating, Date.now())
+      // 交易已完成，更新本地快照；即使後續重新讀取失敗也不要求重評，避免重複計次。
+      data.value = {
+        ...data.value,
+        learning: [...data.value.learning.filter((item) => item.key !== progress.key), progress],
+      }
+      error.value = ''
+      return progress
+    })
+  }
   async function exportBackup() {
     // 匯出以資料庫當下快照為準，不包含尚未寫入的成績。
     return enqueue(async () => createBackup(await db.readPracticeData()))
@@ -189,6 +208,7 @@ function createPractice() {
     pending,
     activeSession,
     favoriteKeys,
+    learningByKey,
     selectSession,
     addSession,
     renameSession,
@@ -197,6 +217,7 @@ function createPractice() {
     removeSolve,
     setSolvePenalty,
     toggleFavorite,
+    rateCase,
     exportBackup,
     importBackup,
     refresh,
