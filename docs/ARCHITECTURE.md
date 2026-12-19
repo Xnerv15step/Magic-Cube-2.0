@@ -17,6 +17,10 @@ Timer 類別只持有 idle/inspecting/running/stopped 與毫秒數，依賴單�
 
 既有原始公式遷移至 TypeScript 型別陣列；圖片原樣移至 public/images。以類別與 id 作為案例識別。搜尋區分大小寫的轉動語意，並處理不同撇號及小寫寬層轉法。依空白分隔的記號數（含整顆換面）進行篩選與排序。只測試資料讀取、數量和圖片路徑，不驗證公式解法。
 
+## 情境圖與未來動畫擴充
+
+目前 FormulaCard 以靜態圖片顯示案例；公式資料與呈現分離，category + id 作為穩定識別及收藏依據。依作者決定，本輪延後動畫，不引入 cubing.js / Three.js，也不建立暫時無使用者的抽象介面。若未來需要，新增獨立播放器元件，於使用者開啟時才載入；直接接收既有案例資料，額外的起始狀態或動畫呈現資訊使用可選且獨立的資料結構。保留現有靜態圖與降級路徑，不改動 119 筆公式、圖片或收藏主鍵。
+
 ## 本地資料
 
 Phase 2 採用原生 IndexedDB，不額外引入 Dexie 或 Pinia。設定仍以 localStorage 儲存 theme、practice-session、inspection-enabled、scramble-length。
