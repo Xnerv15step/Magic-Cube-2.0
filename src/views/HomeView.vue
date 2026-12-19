@@ -4,19 +4,29 @@ import { onBeforeRouteLeave } from 'vue-router'
 import { useTimer } from '../composables/useTimer'
 import { generateScramble } from '../services/scramble'
 import { formatTime } from '../services/timer'
+import { usePractice } from '../composables/usePractice'
 import { useToast } from '../composables/useToast'
 
 const { state, elapsed, start, stop } = useTimer()
 const { show, copy } = useToast()
+const { data, activeSession, ready, selectSession, recordSolve } = usePractice()
 const scramble = ref(generateScramble())
 const display = computed(() => formatTime(elapsed.value))
 const running = computed(() => state.value === 'running')
 const timerButton = ref<HTMLButtonElement | null>(null)
+let sessionAtStart = activeSession.value.id
 function toggleTimer() {
   if (running.value) {
-    const time = formatTime(stop())
+    const duration = stop()
+    const time = formatTime(duration)
+    // 先保存本次打亂與場次，再切換下一個打亂；無法儲存仍保留本次時間。
+    void recordSolve(duration, scramble.value, sessionAtStart)
     show('完成時間：' + time, time)
-  } else start()
+    scramble.value = generateScramble()
+  } else {
+    sessionAtStart = activeSession.value.id
+    start()
+  }
 }
 
 function handleKeydown(event: KeyboardEvent) {
@@ -37,7 +47,7 @@ function handleKeydown(event: KeyboardEvent) {
 }
 onMounted(() => window.addEventListener('keydown', handleKeydown))
 onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
-// 第一階段尚未儲存歷史成績；離開計時頁時先確認，避免意外丟失本次計時。
+// 尚未停止的計時不作為成績；離開時確認是否放棄。
 onBeforeRouteLeave(() => {
   if (!running.value) return true
   return window.confirm('目前正在計時，離開會取消本次計時。確定離開？')
@@ -66,6 +76,20 @@ onBeforeRouteLeave(() => {
       換一個打亂
     </button>
   </section>
+  <div class="practice-controls">
+    <label for="timer-session">練習場次</label>
+    <select
+      id="timer-session"
+      :value="activeSession.id"
+      :disabled="running || !ready"
+      @change="selectSession(($event.target as HTMLSelectElement).value)"
+    >
+      <option v-for="session in data.sessions" :key="session.id" :value="session.id">
+        {{ session.name }}
+      </option>
+    </select>
+    <RouterLink to="/history">查看練習紀錄</RouterLink>
+  </div>
   <section class="timer-container" :class="{ 'timer-running': running }" aria-label="計時器">
     <div class="timer-display" id="main-timer" aria-label="經過時間">{{ display }}</div>
     <button ref="timerButton" class="timer-button" type="button" @click="toggleTimer">
