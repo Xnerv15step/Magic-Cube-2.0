@@ -656,3 +656,53 @@ body.dark-mode .favorite-button[aria-pressed='true'] {
     width: 100%;
   }
 }
+
+/* Phase 3：進階練習功能的基本狀態與表單，完整視覺設計留待後續。 */
+.timer-inspecting .timer-display {
+  color: var(--accent-color);
+}
+.timer-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.inspection-message {
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+.history-penalty {
+  display: grid;
+  flex-shrink: 0;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+.history-penalty select {
+  font: inherit;
+  color: var(--text-primary);
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 0.5rem;
+  max-width: 100%;
+}
+.history-time small,
+.practice-stats small,
+.case-length {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: normal;
+}
+.case-code {
+  overflow-wrap: anywhere;
+}
+.timer-display {
+  overflow-wrap: anywhere;
+}
+.timer-penalty-mark {
+  font-size: 0.42em;
+  white-space: nowrap;
+  display: inline-block;
+}

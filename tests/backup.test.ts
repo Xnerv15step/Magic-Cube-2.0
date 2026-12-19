@@ -5,7 +5,15 @@ import { DEFAULT_SESSION, type PracticeData } from '../src/types/practice'
 const data: PracticeData = {
   sessions: [DEFAULT_SESSION],
   solves: [
-    { id: 'solve-1', sessionId: 'default', durationMs: 1234, scramble: "R U R'", createdAt: 100 },
+    {
+      id: 'solve-1',
+      sessionId: 'default',
+      durationMs: 1234,
+      penalty: 'plus2',
+      inspectionMs: 15100,
+      scramble: "R U R'",
+      createdAt: 100,
+    },
   ],
   favorites: [{ key: 'F2L:1', category: 'F2L', caseId: 1, createdAt: 100 }],
 }
@@ -14,7 +22,7 @@ describe('版本化備份', () => {
   it('完整往返所有資料', () => expect(parseBackup(JSON.stringify(valid))).toEqual(valid))
   it('拒絕非 JSON 及未知版本', () => {
     expect(() => parseBackup('bad')).toThrow()
-    expect(() => parseBackup(JSON.stringify({ ...valid, version: 2 }))).toThrow()
+    expect(() => parseBackup(JSON.stringify({ ...valid, version: 3 }))).toThrow()
   })
   it('拒絕無對應場次、負時間、重複 ID', () => {
     const solve = data.solves[0]!
@@ -37,6 +45,26 @@ describe('版本化備份', () => {
         JSON.stringify({ ...valid, favorites: [{ ...data.favorites[0], category: 'unknown' }] }),
       ),
     ).toThrow()
+  })
+  it('v1 備份可升級為 v2，且不改寫原始時間及 ID', () => {
+    const solve = {
+      id: 'legacy',
+      sessionId: 'default',
+      durationMs: 3210,
+      scramble: 'R U',
+      createdAt: 50,
+    }
+    expect(parseBackup(JSON.stringify({ ...valid, version: 1, solves: [solve] })).solves).toEqual([
+      { ...solve, penalty: 'none', inspectionMs: null },
+    ])
+  })
+  it('拒絕非法判定及觀察時間', () => {
+    for (const solve of [
+      { ...data.solves[0], penalty: 'bad' },
+      { ...data.solves[0], inspectionMs: -1 },
+      { ...data.solves[0], inspectionMs: '15' },
+    ])
+      expect(() => parseBackup(JSON.stringify({ ...valid, solves: [solve] }))).toThrow()
   })
   it('不保留額外欄位', () => {
     const backup = parseBackup(

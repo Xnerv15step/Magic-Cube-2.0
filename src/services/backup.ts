@@ -1,4 +1,9 @@
-import { favoriteKey, type PracticeBackup, type PracticeData } from '../types/practice'
+import {
+  favoriteKey,
+  type PracticeBackup,
+  type PracticeData,
+  type SolvePenalty,
+} from '../types/practice'
 
 const MAX_RECORDS = 50_000
 export const MAX_BACKUP_BYTES = 20 * 1024 * 1024
@@ -12,12 +17,15 @@ function text(value: unknown, max: number): value is string {
 function timestamp(value: unknown): value is number {
   return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 && value <= 8.64e15
 }
+function isPenalty(value: unknown): value is SolvePenalty {
+  return value === 'none' || value === 'plus2' || value === 'dnf'
+}
 function list(value: unknown): value is unknown[] {
   return Array.isArray(value) && value.length <= MAX_RECORDS
 }
 
 export function createBackup(data: PracticeData, now = Date.now()): PracticeBackup {
-  return { format: 'magic-cube-practice', version: 1, exportedAt: now, ...data }
+  return { format: 'magic-cube-practice', version: 2, exportedAt: now, ...data }
 }
 
 /** TS 型別只在編譯期存在；匯入的外部 JSON 必須逐筆檢驗，且全數通過後才寫入。 */
@@ -33,7 +41,7 @@ export function parseBackup(input: string): PracticeBackup {
   if (
     !record(raw) ||
     raw.format !== 'magic-cube-practice' ||
-    raw.version !== 1 ||
+    (raw.version !== 1 && raw.version !== 2) ||
     !timestamp(raw.exportedAt) ||
     !list(raw.sessions) ||
     !list(raw.solves) ||
@@ -72,11 +80,17 @@ export function parseBackup(input: string): PracticeBackup {
     ) {
       throw new Error('備份內有無效或重複的計時紀錄。')
     }
+    const penalty: unknown = raw.version === 1 ? 'none' : entry.penalty
+    const inspectionMs: unknown = raw.version === 1 ? null : entry.inspectionMs
+    if (!isPenalty(penalty) || (inspectionMs !== null && !timestamp(inspectionMs)))
+      throw new Error('備份內有無效的罰時或觀察時間。')
     solveIds.add(entry.id)
     solves.push({
       id: entry.id,
       sessionId: entry.sessionId,
       durationMs: entry.durationMs,
+      penalty,
+      inspectionMs,
       scramble: entry.scramble,
       createdAt: entry.createdAt,
     })
@@ -103,7 +117,7 @@ export function parseBackup(input: string): PracticeBackup {
   }
   return {
     format: 'magic-cube-practice',
-    version: 1,
+    version: 2,
     exportedAt: raw.exportedAt,
     sessions,
     solves,

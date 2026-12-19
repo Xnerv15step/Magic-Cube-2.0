@@ -16,6 +16,7 @@ import {
   favoriteKey,
   type PracticeData,
   type Solve,
+  type SolvePenalty,
 } from '../types/practice'
 import type { CaseCategory } from '../types/cube'
 import { readSetting, writeSetting } from '../utils/storage'
@@ -111,16 +112,29 @@ function createPractice() {
       return true
     })
   }
-  function recordSolve(durationMs: number, scramble: string, sessionId: string) {
+  function recordSolve(
+    result: Pick<Solve, 'durationMs' | 'penalty' | 'inspectionMs'>,
+    scramble: string,
+    sessionId: string,
+  ) {
     const solve: Solve = {
       id: uid(),
-      durationMs: Math.floor(durationMs),
+      durationMs: Math.floor(result.durationMs),
+      penalty: result.penalty,
+      inspectionMs: result.inspectionMs === null ? null : Math.floor(result.inspectionMs),
       scramble,
       sessionId,
       createdAt: Date.now(),
     }
     pending.value = [...pending.value, solve]
     return retryPending()
+  }
+  function setSolvePenalty(id: string, penalty: SolvePenalty) {
+    return enqueue(async () => {
+      await db.updateSolvePenalty(id, penalty)
+      await reload()
+      return true
+    })
   }
   function removeSolve(id: string) {
     return enqueue(async () => {
@@ -181,6 +195,7 @@ function createPractice() {
     recordSolve,
     retryPending,
     removeSolve,
+    setSolvePenalty,
     toggleFavorite,
     exportBackup,
     importBackup,

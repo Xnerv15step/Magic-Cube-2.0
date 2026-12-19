@@ -5,28 +5,38 @@ export function useTimer() {
   const timer = new Timer()
   const state = ref(timer.state)
   const elapsed = ref(0)
+  const penalty = ref(timer.penalty)
   let frame = 0
   function update() {
     elapsed.value = timer.elapsed
-    if (timer.state === 'running') frame = requestAnimationFrame(update)
+    if (timer.state === 'running' || timer.state === 'inspecting')
+      frame = requestAnimationFrame(update)
+  }
+  function sync() {
+    state.value = timer.state
+    elapsed.value = timer.elapsed
+    penalty.value = timer.penalty
+    cancelAnimationFrame(frame)
+    if (timer.state === 'running' || timer.state === 'inspecting')
+      frame = requestAnimationFrame(update)
+  }
+  function beginInspection() {
+    timer.beginInspection()
+    sync()
   }
   function start() {
     timer.start()
-    state.value = timer.state
-    elapsed.value = 0
-    cancelAnimationFrame(frame)
-    frame = requestAnimationFrame(update)
+    sync()
   }
   function stop() {
-    const result = timer.stop()
-    cancelAnimationFrame(frame)
-    elapsed.value = result
-    state.value = timer.state
-    return result
+    const durationMs = timer.stop()
+    sync()
+    return { durationMs, penalty: timer.penalty, inspectionMs: timer.inspectionMs }
   }
-  onUnmounted(() => {
-    cancelAnimationFrame(frame)
+  function reset() {
     timer.reset()
-  })
-  return { state, elapsed, start, stop }
+    sync()
+  }
+  onUnmounted(reset)
+  return { state, elapsed, penalty, beginInspection, start, stop, reset }
 }
