@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
+import AppIcon from './AppIcon.vue'
 import { moves, explanations } from '../data/notationData'
 
 const emit = defineEmits<{ close: [] }>()
@@ -25,7 +26,7 @@ onMounted(() => dialog.value?.showModal())
         autofocus
         @click="dialog?.close()"
       >
-        ×
+        <AppIcon name="close" :size="22" />
       </button>
     </header>
     <div class="notation-body">

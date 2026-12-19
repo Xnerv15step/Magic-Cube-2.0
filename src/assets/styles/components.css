@@ -266,11 +266,12 @@ button[aria-pressed='true']:not(.favorite-button):not(.theme-button) {
 }
 .trend-data strong {
   font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
   color: var(--text-primary);
 }
 @media (max-width: 700px) {
   .copy-toast {
-    bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(var(--mobile-nav-height) + 12px + env(safe-area-inset-bottom, 0px));
     left: 0.8rem;
     right: 0.8rem;
     max-width: none;

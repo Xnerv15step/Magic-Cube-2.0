@@ -8,6 +8,7 @@ import { usePractice } from '../composables/usePractice'
 import { useToast } from '../composables/useToast'
 import { formatStatistic, practiceStatistics } from '../services/statistics'
 import SolveTrend from '../components/SolveTrend.vue'
+import AppIcon from '../components/AppIcon.vue'
 import { readSetting, writeSetting } from '../utils/storage'
 
 const { state, elapsed, penalty, beginInspection, start, stop, reset } = useTimer()
@@ -50,7 +51,7 @@ const inspectionMessage = computed(() => {
   if (observedPenalty.value === 'plus2') return '觀察時間已達 15 秒，將加罰 2 秒。'
   if (elapsed.value >= 12_000) return '已觀察 12 秒，剩下不到 3 秒。'
   if (elapsed.value >= 8_000) return '已觀察 8 秒。'
-  return '按空白鍵或開始還原按鈕，結束觀察並開始計時。'
+  return '按開始還原按鈕，結束觀察並開始計時。'
 })
 const timerButton = ref<HTMLButtonElement | null>(null)
 let sessionAtStart = activeSession.value.id
@@ -152,6 +153,7 @@ onBeforeRouteLeave(() => {
         :aria-pressed="focusMode"
         @click="focusMode = !focusMode"
       >
+        <AppIcon :name="focusMode ? 'exit-focus' : 'focus'" :size="16" />
         {{ focusMode ? '結束專注模式' : '專注模式' }}
       </button>
     </div>
@@ -175,7 +177,7 @@ onBeforeRouteLeave(() => {
                 </option>
               </select>
               <button type="button" class="small-button" :disabled="active" @click="nextScramble">
-                換一個打亂
+                <AppIcon name="refresh" :size="16" /> 換一個打亂
               </button>
             </div>
           </div>
@@ -193,7 +195,7 @@ onBeforeRouteLeave(() => {
             class="text-button scramble-copy"
             @click="copy(scramble, '打亂公式已複製！')"
           >
-            複製打亂
+            <AppIcon name="copy" :size="16" /> 複製打亂
           </button>
         </section>
         <section
@@ -237,17 +239,24 @@ onBeforeRouteLeave(() => {
           </p>
           <div class="timer-actions">
             <button ref="timerButton" class="timer-button" type="button" @click="toggleTimer">
-              {{
-                running
-                  ? '停止'
-                  : inspecting
-                    ? '開始還原 (Space)'
-                    : inspectionEnabled
-                      ? '開始觀察 (Space)'
-                      : state === 'stopped'
-                        ? '重新開始'
-                        : '開始計時 (Space)'
-              }}
+              <span
+                >{{
+                  running
+                    ? '停止'
+                    : inspecting
+                      ? '開始還原'
+                      : inspectionEnabled
+                        ? '開始觀察'
+                        : state === 'stopped'
+                          ? '重新開始'
+                          : '開始計時'
+                }}<span
+                  v-if="!running && (inspecting || inspectionEnabled || state !== 'stopped')"
+                  class="keyboard-shortcut"
+                >
+                  (Space)</span
+                ></span
+              >
             </button>
             <button v-if="active" type="button" class="small-button" @click="cancelAttempt">
               取消本次練習

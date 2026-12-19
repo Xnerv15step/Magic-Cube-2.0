@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import CaseImage from './CaseImage.vue'
+import AppIcon from './AppIcon.vue'
 import { ratingLabels } from '../services/learning'
 import type { AlgorithmCase, CaseCategory } from '../types/cube'
 import { usePractice } from '../composables/usePractice'
@@ -28,7 +29,7 @@ const progress = computed(() => learningByKey.value.get(favoriteKey(props.catego
         :disabled="!ready || busy"
         @click="toggleFavorite(category, item.id)"
       >
-        {{ favorited ? '★' : '☆' }}
+        <AppIcon name="star" :size="22" :filled="favorited" />
       </button>
     </div>
     <CaseImage :path="item.image" :code="item.code" :size="132" />
@@ -41,7 +42,7 @@ const progress = computed(() => learningByKey.value.get(favoriteKey(props.catego
       <span class="algorithm-text">{{ item.algorithm }}</span><span
         class="copy-hint"
         aria-hidden="true"
-        >複製</span
+        ><AppIcon name="copy" :size="14" /> 複製</span
       >
     </button>
     <div class="case-meta">

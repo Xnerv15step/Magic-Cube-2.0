@@ -65,3 +65,34 @@ test('兩種主題、320px/768px/1440px 所有功能頁及行動導覽無水平�
     }
   }
 })
+
+test('手機導覽 SVG 圖示與文字同時可見，收藏及主題狀態保留語意', async ({ page }) => {
+  await page.goto('./')
+  const nav = page.getByRole('navigation', { name: '功能導覽' })
+  const timerLink = nav.getByRole('link', { name: '計時器', exact: true })
+  await expect(timerLink).toHaveAttribute('aria-current', 'page')
+  await expect(timerLink.locator('svg')).toBeHidden()
+  await page.setViewportSize({ width: 320, height: 700 })
+  await expect(nav.locator('svg')).toHaveCount(5)
+  for (const svg of await nav.locator('svg').all()) {
+    await expect(svg).toBeVisible()
+    await expect(svg).toHaveAttribute('aria-hidden', 'true')
+  }
+  await expect(nav.getByRole('link')).toHaveCount(5)
+  await expect(page.getByRole('button', { name: '轉法說明' }).locator('svg')).toBeVisible()
+  await page.getByRole('button', { name: '切換深色模式' }).click()
+  await expect(page.getByRole('button', { name: '切換淺色模式' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await navigateCategory(page, 'F2L')
+  await expect(nav.getByRole('link', { name: '公式庫' })).toHaveAttribute('aria-current', 'page')
+  const favorite = page.getByRole('button', { name: '收藏 F01', exact: true })
+  await expect(favorite.locator('svg')).toHaveAttribute('fill', 'none')
+  await favorite.click()
+  const starred = page.getByRole('button', { name: '取消收藏 F01', exact: true })
+  await expect(starred).toHaveAttribute('aria-pressed', 'true')
+  await expect(starred.locator('svg')).toHaveAttribute('fill', 'currentColor')
+  await expect(page.locator('.copy-hint svg').first()).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+})

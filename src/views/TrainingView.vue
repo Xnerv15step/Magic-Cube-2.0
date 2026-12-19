@@ -2,6 +2,7 @@
 import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import CaseImage from '../components/CaseImage.vue'
+import AppIcon from '../components/AppIcon.vue'
 import { algorithms } from '../data/algorithms'
 import type { CaseCategory } from '../types/cube'
 import { favoriteKey, type LearningProgress, type ReviewRating } from '../types/practice'
@@ -219,7 +220,8 @@ async function rate(rating: ReviewRating) {
             aria-label="複製訓練公式"
             @click="copy(current.item.algorithm, '已複製公式')"
           >
-            {{ current.item.algorithm }}
+            <span class="algorithm-text">{{ current.item.algorithm }}</span>
+            <AppIcon class="copy-icon" name="copy" :size="16" />
           </button>
           <h4>這次練習的熟悉程度</h4>
           <div class="practice-controls training-ratings">

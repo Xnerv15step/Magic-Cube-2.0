@@ -104,13 +104,13 @@
   color: var(--text-primary);
   font: 650 clamp(3.1rem, 7.9vw, 7.3rem)/1.15 var(--mono);
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.075em;
+  letter-spacing: -0.06em;
   margin: 0.55rem 0 1.1rem;
   overflow-wrap: anywhere;
 }
 .timer-fraction {
   font-size: 0.68em;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.045em;
   color: var(--text-secondary);
 }
 .timer-running .timer-fraction {
@@ -209,6 +209,7 @@
   margin: 0;
   text-align: right;
   font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
@@ -381,7 +382,7 @@
 }
 .case-code {
   font-size: 1.1rem;
-  font-weight: 760;
+  font-weight: 700;
   overflow-wrap: anywhere;
 }
 .favorite-button {
@@ -390,7 +391,6 @@
   min-width: 40px;
   padding: 0;
   color: var(--text-secondary);
-  font-size: 1.35rem;
 }
 .favorite-button[aria-pressed='true'] {
   color: var(--warning-color);
@@ -422,9 +422,16 @@
   min-width: 0;
 }
 .copy-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
   font: 600 0.72rem/1.5 var(--font);
   color: var(--accent-text);
   flex-shrink: 0;
+}
+.copy-icon {
+  color: var(--accent-text);
+  margin-top: 0.15rem;
 }
 .case-meta {
   display: flex;
@@ -622,7 +629,8 @@
 }
 .history-scramble {
   text-align: left;
-  justify-content: flex-start;
+  justify-content: space-between;
+  align-items: flex-start;
   min-width: 0;
   padding: 0.65rem;
   overflow-wrap: anywhere;
@@ -858,6 +866,14 @@
   .history-row .danger-button {
     padding-inline: 0.65rem;
   }
+  .keyboard-hint {
+    display: none;
+  }
+}
+
+/* 有觸控但沒有精準指標的裝置不提示鍵盤操作；實際空白鍵功能仍保留。 */
+@media (hover: none) and (pointer: coarse) {
+  .keyboard-shortcut,
   .keyboard-hint {
     display: none;
   }

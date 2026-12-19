@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, onMounted, ref, watch } from 'vue'
 import { RouterLink, RouterView, useRoute } from 'vue-router'
+import AppIcon from './components/AppIcon.vue'
 import { providePractice } from './composables/usePractice'
 import { provideToast } from './composables/useToast'
 import { readSetting, writeSetting } from './utils/storage'
@@ -16,11 +17,21 @@ const route = useRoute()
 const categoryPaths = ['/f2l', '/oll', '/pll']
 const inLibrary = computed(() => categoryPaths.includes(route.path))
 const links = computed(() => [
-  { to: '/', text: '計時器', active: route.path === '/' },
-  { to: inLibrary.value ? route.path : '/f2l', text: '公式庫', active: inLibrary.value },
-  { to: '/training', text: '公式訓練', active: route.path === '/training' },
-  { to: '/history', text: '練習紀錄', active: route.path === '/history' },
-  { to: '/guide', text: '學習指南', active: route.path === '/guide' },
+  { to: '/', text: '計時器', icon: 'timer' as const, active: route.path === '/' },
+  {
+    to: inLibrary.value ? route.path : '/f2l',
+    text: '公式庫',
+    icon: 'library' as const,
+    active: inLibrary.value,
+  },
+  {
+    to: '/training',
+    text: '公式訓練',
+    icon: 'training' as const,
+    active: route.path === '/training',
+  },
+  { to: '/history', text: '練習紀錄', icon: 'history' as const, active: route.path === '/history' },
+  { to: '/guide', text: '學習指南', icon: 'guide' as const, active: route.path === '/guide' },
 ])
 watch(
   () => route.path,
@@ -55,8 +66,10 @@ watch(dark, (isDark) => {
             class="nav-button"
             :class="{ active: link.active }"
             :aria-current="link.active ? 'page' : undefined"
-            >{{ link.text }}</RouterLink
           >
+            <AppIcon class="nav-icon" :name="link.icon" :size="21" />
+            <span>{{ link.text }}</span>
+          </RouterLink>
         </nav>
         <div class="header-actions">
           <button
@@ -68,8 +81,7 @@ watch(dark, (isDark) => {
             aria-haspopup="dialog"
             @click="notationOpen = true"
           >
-            <span aria-hidden="true" class="help-icon">?</span
-            ><span class="header-action-label">轉法說明</span
+            <AppIcon name="help" :size="20" /><span class="header-action-label">轉法說明</span
             ><span class="sr-only mobile-label">轉法說明</span>
           </button>
           <button
@@ -81,7 +93,7 @@ watch(dark, (isDark) => {
             :aria-pressed="dark"
             @click="dark = !dark"
           >
-            <span aria-hidden="true">{{ dark ? '☀' : '☾' }}</span>
+            <AppIcon :name="dark ? 'sun' : 'moon'" :size="20" />
           </button>
         </div>
       </div>
@@ -107,9 +119,11 @@ watch(dark, (isDark) => {
         class="toast-action"
         @click="copy(toast.copyValue, '再次複製成功！')"
       >
-        複製
+        <AppIcon name="copy" :size="16" /> 複製
       </button>
-      <button type="button" class="toast-action" aria-label="關閉提示" @click="dismiss">×</button>
+      <button type="button" class="toast-action" aria-label="關閉提示" @click="dismiss">
+        <AppIcon name="close" :size="18" />
+      </button>
     </div>
   </div>
 </template>
