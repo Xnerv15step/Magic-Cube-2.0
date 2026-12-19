@@ -4,7 +4,8 @@ import { usePractice } from '../composables/usePractice'
 import { useToast } from '../composables/useToast'
 import type { Solve, SolvePenalty } from '../types/practice'
 import { formatResult, formatTime } from '../services/timer'
-import { practiceStatistics, type StatisticalResult } from '../services/statistics'
+import { formatStatistic, practiceStatistics } from '../services/statistics'
+import SolveTrend from '../components/SolveTrend.vue'
 import { MAX_BACKUP_BYTES } from '../services/backup'
 
 const practice = usePractice()
@@ -23,8 +24,7 @@ const solves = computed(() =>
     .sort((a, b) => b.createdAt - a.createdAt || b.id.localeCompare(a.id)),
 )
 const stats = computed(() => practiceStatistics(solves.value))
-const format = (value: StatisticalResult) =>
-  value === null ? '—' : value === 'DNF' ? value : formatTime(Math.round(value / 10) * 10)
+const format = formatStatistic
 async function changePenalty(solve: Solve, event: Event) {
   const select = event.target as HTMLSelectElement
   const penalty = select.value as SolvePenalty
@@ -90,12 +90,15 @@ async function upload(event: Event) {
 }
 </script>
 <template>
-  <h2 class="page-title">練習紀錄</h2>
-  <p class="local-note">
-    成績、收藏及學習進度只儲存在目前瀏覽器。更換裝置或清除網站資料前，請先匯出備份。
-  </p>
+  <header class="page-heading">
+    <div>
+      <h1>練習紀錄</h1>
+      <p>本地場次、成績統計與資料備份</p>
+    </div>
+    <RouterLink class="small-button" to="/">前往計時器</RouterLink>
+  </header>
   <section class="practice-section" aria-labelledby="session-heading">
-    <h3 id="session-heading">練習場次</h3>
+    <h2 id="session-heading">練習場次</h2>
     <div class="practice-controls">
       <label for="history-session">目前場次</label>
       <select
@@ -108,41 +111,10 @@ async function upload(event: Event) {
           {{ session.name }}
         </option>
       </select>
-      <RouterLink to="/">前往計時器</RouterLink>
-    </div>
-    <div class="session-forms">
-      <form class="practice-controls" @submit.prevent="addSession">
-        <label for="new-session">新增場次</label>
-        <input
-          id="new-session"
-          v-model="name"
-          maxlength="60"
-          placeholder="例如：每日練習"
-          required
-          :disabled="!ready || busy"
-        />
-        <button class="small-button" type="submit" :disabled="!ready || busy || !name.trim()">
-          新增
-        </button>
-      </form>
-      <form class="practice-controls" @submit.prevent="renameSession">
-        <label for="rename-session">重新命名</label>
-        <input
-          id="rename-session"
-          v-model="rename"
-          maxlength="60"
-          :placeholder="activeSession.name"
-          required
-          :disabled="!ready || busy"
-        />
-        <button class="small-button" type="submit" :disabled="!ready || busy || !rename.trim()">
-          儲存名稱
-        </button>
-      </form>
     </div>
   </section>
   <section class="practice-section" aria-labelledby="stats-heading">
-    <h3 id="stats-heading">本場次統計</h3>
+    <h2 id="stats-heading">本場次統計</h2>
     <dl class="practice-stats">
       <div>
         <dt>紀錄數</dt>
@@ -183,8 +155,9 @@ async function upload(event: Event) {
       納入成績，PB 與有效平均排除 DNF。
     </p>
   </section>
+  <SolveTrend :solves="solves" :ready="ready" />
   <section class="practice-section" aria-labelledby="records-heading">
-    <h3 id="records-heading">歷史成績</h3>
+    <h2 id="records-heading">歷史成績</h2>
     <p v-if="!ready" class="empty-state">等待本地資料庫。</p>
     <p v-else-if="!solves.length" class="empty-state">目前場次尚無計時紀錄。</p>
     <div v-else class="history-list">
@@ -240,29 +213,65 @@ async function upload(event: Event) {
       </button>
     </div>
   </section>
-  <section class="practice-section" aria-labelledby="backup-heading">
-    <h3 id="backup-heading">資料備份</h3>
-    <p class="local-note">
-      JSON 包含所有場次、成績、收藏與學習進度。匯入以合併方式還原，保留本機相同 ID
-      的資料；不包含本地偏好設定。
-    </p>
-    <div class="practice-controls">
-      <button
-        type="button"
-        class="small-button"
-        :disabled="!ready || busy || pending.length > 0"
-        @click="download"
-      >
-        匯出 JSON
-      </button>
-      <label for="backup-file">匯入 JSON</label>
-      <input
-        id="backup-file"
-        type="file"
-        accept=".json,application/json"
-        :disabled="!ready || busy || importing"
-        @change="upload"
-      />
-    </div>
-  </section>
+  <div class="history-management">
+    <section class="practice-section" aria-labelledby="session-management-heading">
+      <h2 id="session-management-heading">場次管理</h2>
+      <div class="session-forms">
+        <form class="practice-controls" @submit.prevent="addSession">
+          <label for="new-session">新增場次</label>
+          <input
+            id="new-session"
+            v-model="name"
+            maxlength="60"
+            placeholder="例如：每日練習"
+            required
+            :disabled="!ready || busy"
+          />
+          <button class="small-button" type="submit" :disabled="!ready || busy || !name.trim()">
+            新增
+          </button>
+        </form>
+        <form class="practice-controls" @submit.prevent="renameSession">
+          <label for="rename-session">重新命名</label>
+          <input
+            id="rename-session"
+            v-model="rename"
+            maxlength="60"
+            :placeholder="activeSession.name"
+            required
+            :disabled="!ready || busy"
+          />
+          <button class="small-button" type="submit" :disabled="!ready || busy || !rename.trim()">
+            儲存名稱
+          </button>
+        </form>
+      </div>
+    </section>
+    <section class="practice-section" aria-labelledby="backup-heading">
+      <h2 id="backup-heading">資料備份</h2>
+      <p class="local-note">
+        成績、收藏及學習進度只儲存在目前瀏覽器，請定期備份。JSON
+        包含所有場次、成績、收藏與學習進度。匯入以合併方式還原，保留本機相同 ID
+        的資料；不包含本地偏好設定。
+      </p>
+      <div class="practice-controls">
+        <button
+          type="button"
+          class="small-button"
+          :disabled="!ready || busy || pending.length > 0"
+          @click="download"
+        >
+          匯出 JSON
+        </button>
+        <label for="backup-file">匯入 JSON</label>
+        <input
+          id="backup-file"
+          type="file"
+          accept=".json,application/json"
+          :disabled="!ready || busy || importing"
+          @change="upload"
+        />
+      </div>
+    </section>
+  </div>
 </template>

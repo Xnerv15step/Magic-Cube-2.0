@@ -18,42 +18,43 @@ const progress = computed(() => learningByKey.value.get(favoriteKey(props.catego
 
 <template>
   <article class="formula-card">
-    <CaseImage :path="item.image" :code="item.code" />
-    <div class="card-info">
-      <div class="case-heading">
-        <div class="case-code">
-          {{ item.code }}
-          <small class="case-length">{{ notationCount(item.algorithm) }} 個記號</small>
-        </div>
-        <button
-          class="favorite-button"
-          type="button"
-          :aria-label="(favorited ? '取消收藏 ' : '收藏 ') + item.code"
-          :aria-pressed="favorited"
-          :disabled="!ready || busy"
-          @click="toggleFavorite(category, item.id)"
-        >
-          {{ favorited ? '★' : '☆' }}
-        </button>
-      </div>
+    <div class="case-heading">
+      <h3 class="case-code">{{ item.code }}</h3>
       <button
-        class="case-algorithm"
+        class="favorite-button"
         type="button"
-        :aria-label="'複製 ' + item.code + ' 公式：' + item.algorithm"
-        @click="copy(item.algorithm, '已複製公式：' + item.algorithm)"
+        :aria-label="(favorited ? '取消收藏 ' : '收藏 ') + item.code"
+        :aria-pressed="favorited"
+        :disabled="!ready || busy"
+        @click="toggleFavorite(category, item.id)"
       >
-        {{ item.algorithm }}
+        {{ favorited ? '★' : '☆' }}
       </button>
-      <div class="case-training">
-        <span class="case-progress">{{
-          !ready ? '—' : progress ? ratingLabels[progress.lastRating] : '未練習'
-        }}</span>
-        <RouterLink
-          :to="{ path: '/training', query: { category, case: String(item.id) } }"
-          :aria-label="'練習 ' + item.code"
-          >練習</RouterLink
-        >
-      </div>
     </div>
+    <CaseImage :path="item.image" :code="item.code" :size="132" />
+    <button
+      class="case-algorithm"
+      type="button"
+      :aria-label="'複製 ' + item.code + ' 公式：' + item.algorithm"
+      @click="copy(item.algorithm, '已複製公式：' + item.algorithm)"
+    >
+      <span class="algorithm-text">{{ item.algorithm }}</span><span
+        class="copy-hint"
+        aria-hidden="true"
+        >複製</span
+      >
+    </button>
+    <div class="case-meta">
+      <span class="case-length">{{ notationCount(item.algorithm) }} 個記號</span>
+      <span class="case-progress" :class="progress ? 'rating-' + progress.lastRating : ''">{{
+        !ready ? '—' : progress ? ratingLabels[progress.lastRating] : '未練習'
+      }}</span>
+    </div>
+    <RouterLink
+      class="case-train-link"
+      :to="{ path: '/training', query: { category, case: String(item.id) } }"
+      :aria-label="'練習 ' + item.code"
+      >開始練習</RouterLink
+    >
   </article>
 </template>

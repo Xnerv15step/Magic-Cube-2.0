@@ -1,4 +1,5 @@
 import type { Solve } from '../types/practice'
+import { formatTime } from './timer'
 
 export type StatisticalResult = number | 'DNF' | null
 type AttemptResult = number | 'DNF'
@@ -50,4 +51,9 @@ export function practiceStatistics(solves: readonly Solve[]) {
     bestAo5: bestAverage(times, 5),
     bestAo12: bestAverage(times, 12),
   }
+}
+
+/** 平均四捨五入至百分秒；有效單次成績來自 effectiveTime。 */
+export function formatStatistic(value: StatisticalResult): string {
+  return value === null ? '—' : value === 'DNF' ? value : formatTime(Math.round(value / 10) * 10)
 }

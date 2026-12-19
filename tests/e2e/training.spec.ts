@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
+import { navigateCategory } from './navigation'
 
 test('從公式卡直接訓練、答案先隱藏、自評一次並持久化', async ({ page }) => {
   await page.goto('./#/f2l')
@@ -19,7 +20,7 @@ test('從公式卡直接訓練、答案先隱藏、自評一次並持久化', as
   await expect(page.getByTestId('learning-reviewed')).toHaveText('1 / 41')
   await expect(page.getByRole('button', { name: '揭示公式' })).toBeVisible()
   await expect(page.getByText('累計自評 1 次 · 熟練')).toBeVisible()
-  await page.getByRole('link', { name: 'F2L 公式庫' }).click()
+  await navigateCategory(page, 'F2L')
   const card = page
     .locator('.formula-card')
     .filter({ has: page.getByRole('link', { name: '練習 F01', exact: true }) })
@@ -137,7 +138,7 @@ test('v2 本地成績與收藏原樣保留，新增學習資料表', async ({ pa
   await page.getByRole('button', { name: '揭示公式' }).click()
   await page.getByRole('button', { name: '不熟悉', exact: true }).click()
   await expect(page.getByText(/已儲存：不熟悉/)).toBeVisible()
-  await page.getByRole('link', { name: 'F2L 公式庫' }).click()
+  await navigateCategory(page, 'F2L')
   await expect(page.getByRole('button', { name: '取消收藏 F01' })).toBeVisible()
 })
 test('手機版訓練隨機抽題不連續重複，答案區無水平溢出', async ({ page }) => {

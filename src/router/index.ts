@@ -6,6 +6,7 @@ const AlgorithmsView = () => import('../views/AlgorithmsView.vue')
 // 使用 Hash Routing，避免 GitHub Pages 的靜態路由重新整理後出現 404。
 export const router = createRouter({
   history: createWebHashHistory(),
+  scrollBehavior: () => ({ top: 0 }),
   routes: [
     { path: '/', name: 'home', component: HomeView },
     { path: '/f2l', component: AlgorithmsView, props: { category: 'F2L' } },

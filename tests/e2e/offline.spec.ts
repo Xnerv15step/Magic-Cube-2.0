@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { navigateCategory } from './navigation'
 
 test('學習指南、轉法搜尋、連結及手機版', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 667 })
@@ -43,7 +44,7 @@ test('手動下載後斷網重開，所有案例和訓練可用；清除離線�
     ['OLL', 57],
     ['PLL', 21],
   ] as const) {
-    await page.getByRole('link', { name: name + ' 公式庫' }).click()
+    await navigateCategory(page, name)
     await expect(page.locator('.formula-card')).toHaveCount(count)
     await expect
       .poll(() =>
@@ -63,7 +64,7 @@ test('手動下載後斷網重開，所有案例和訓練可用；清除離線�
   await expect(page.getByText(/已儲存：熟練/)).toBeVisible()
   await page.getByRole('link', { name: '練習紀錄' }).click()
   await expect(page.getByRole('heading', { name: '練習紀錄' })).toBeVisible()
-  await page.getByRole('link', { name: '首頁' }).click()
+  await page.getByRole('link', { name: '計時器', exact: true }).click()
   await expect(page.getByRole('button', { name: '開始計時 (Space)' })).toBeVisible()
   await context.setOffline(false)
   await page.getByRole('link', { name: '學習指南' }).click()
@@ -82,7 +83,7 @@ test('手動下載後斷網重開，所有案例和訓練可用；清除離線�
   await page.getByRole('button', { name: '清除離線下載' }).click()
   await expect(page.getByText('已清除離線檔案；練習資料仍保留。')).toBeVisible()
   expect(await page.evaluate(() => caches.keys())).toEqual(['unrelated-site-cache'])
-  await page.getByRole('link', { name: 'PLL 公式庫' }).click()
+  await navigateCategory(page, 'PLL')
   await expect(page.locator('.favorite-button').first()).toHaveAttribute('aria-pressed', 'true')
   // 同一個尚未重新整理的頁面也可重新下載。
   await page.getByRole('link', { name: '學習指南' }).click()

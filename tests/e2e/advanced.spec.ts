@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
+import { navigateCategory } from './navigation'
 
 test('可選觀察模式、+2/DNF 判定、判定修正及重新整理', async ({ page }) => {
   await page.clock.install()
@@ -59,7 +60,7 @@ test('取消觀察不新增紀錄、步數可設定且重新整理保留', async
   await expect(page.getByRole('button', { name: '開始觀察 (Space)' })).toBeVisible()
   await page.getByRole('link', { name: '練習紀錄', exact: true }).click()
   await expect(page.getByText('目前場次尚無計時紀錄。')).toBeVisible()
-  await page.getByRole('link', { name: '首頁' }).click()
+  await page.getByRole('link', { name: '計時器', exact: true }).click()
   await page.reload()
   await expect(page.getByLabel('打亂步數')).toHaveValue('25')
   await expect(page.getByLabel('15 秒觀察模式')).toBeChecked()
@@ -107,7 +108,7 @@ test('v1 IndexedDB 既有場次、成績、收藏完整遷移', async ({ page })
   await expect(page.locator('.history-row')).toHaveCount(1)
   await expect(page.locator('.history-row strong')).toHaveText('00:12.34')
   await expect(page.getByLabel('手動判定')).toHaveValue('none')
-  await page.getByRole('link', { name: 'F2L 公式庫' }).click()
+  await navigateCategory(page, 'F2L')
   await expect(page.getByRole('button', { name: '取消收藏 F01' })).toBeVisible()
 })
 test('公式依記號數交叉篩選與排序，清除回復原始 41 筆', async ({ page }) => {

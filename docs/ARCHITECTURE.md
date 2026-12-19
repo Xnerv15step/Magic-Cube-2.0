@@ -5,7 +5,7 @@
 - Vue 3 + Composition API：以宣告式元件替代手動 DOM 建立與重建。
 - TypeScript strict：限制模組介面及計時狀態；vue-tsc 會獨立檢查型別，Vite 負責打包，不依賴 TS 型別提供執行期驗證。
 - Vue Router Hash：使用 # 路由處理 GitHub Pages 靜態網站重新整理。
-- 原生 CSS：保留原本介面，僅修補影響使用的問題。Tailwind CSS 或 shadcn-vue 後續視 UI 改版需求導入。
+- 原生 CSS：Phase 7 拆分設計變數、基礎樣式、版面、共用元件及頁面樣式；維持低依賴，不引入 Tailwind CSS 或 shadcn-vue。
 
 ## 計時及打亂
 
@@ -53,6 +53,14 @@ Timer 類別只持有 idle/inspecting/running/stopped 與毫秒數，依賴單�
 - 使用者手動開啟後才註冊 Service Worker，分批下載本機靜態資源。快取鍵含 scope 與版本，僅攔截已知同來源靜態檔案及範圍內的首頁導覽。不攔截外部請求，不快取 IndexedDB 資料或備份內容。
 - 新版完整安裝後等待舊分頁離開再啟用，不使用 skipWaiting，也不強制重新整理；啟用時只清除同 scope 的舊版快取。狀態檢查藉由 MessageChannel 確認清單是否完整；清除下載不清除本地資料庫。使用者可重新下載修復遭驅逐的離線檔案。
 - 不引入 PWA 套件、不新增 App 安裝提示；需 HTTPS（或 localhost），開發伺服器不啟用。瀏覽器可能回收快取，外部連結仍需要網路。GitHub Pages 子路徑以相對資源與 scope 支援。
+
+## UI/UX 與設計系統
+
+- `assets/styles/main.css` 集中引用 tokens、base、layout、components、pages 五組樣式；新增頁面優先使用共用色彩、字級、間距、邊框與元件樣式。淺色為預設，保留已保存的 theme 偏好，深色使用相同版面及完整主題色。
+- 桌面使用頂部主導覽，窄視窗使用手機底部導覽；公式分類維持獨立 Hash 路由，內頁使用 F2L 藍色、OLL 黃色、PLL 紅色與文字共同識別。分類進度由本機 learning 資料計算，不使用示範數字。
+- HomeView 使用計時工作台與次要統計，專注模式只調整呈現，不重建計時狀態。HistoryView 及 HomeView 共用 SolveTrend。services/trend.ts 產生最近 24 筆場次成績的時間序列（+2 納入有效時間，DNF 為斷點）；原生 Canvas 依資料、尺寸與主題更新，提供可展開的文字資料，不引入圖表依賴。
+- 公式庫、公式訓練、學習指南及練習紀錄沿用同一套卡片及表單樣式；CaseImage 保持靜態與原始圖檔，未實作 3D。
+- 原生 dialog 提供轉法說明、Esc 關閉與焦點管理；保留 Space 計時語意，對話框及表單控制不觸發計時。布局與互動測試覆蓋 320、768、1440 像素及兩種色彩主題。
 
 ## 測試與部署
 

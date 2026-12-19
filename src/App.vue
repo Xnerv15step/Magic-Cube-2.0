@@ -1,31 +1,33 @@
 <script setup lang="ts">
-import { defineAsyncComponent, onMounted, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, onMounted, ref, watch } from 'vue'
 import { RouterLink, RouterView, useRoute } from 'vue-router'
 import { providePractice } from './composables/usePractice'
 import { provideToast } from './composables/useToast'
 import { readSetting, writeSetting } from './utils/storage'
-const NotationPanel = defineAsyncComponent(() => import('./components/NotationPanel.vue'))
 
+const NotationPanel = defineAsyncComponent(() => import('./components/NotationPanel.vue'))
 const { toast, copy, dismiss } = provideToast()
 const { error, pending, busy, retryPending } = providePractice()
+// 預設淺色，保留已選擇的深色偏好，不依作業系統覆寫。
 const dark = ref(readSetting('theme') === 'dark')
 const notationOpen = ref(false)
+const mainContent = ref<HTMLElement | null>(null)
 const route = useRoute()
+const categoryPaths = ['/f2l', '/oll', '/pll']
+const inLibrary = computed(() => categoryPaths.includes(route.path))
+const links = computed(() => [
+  { to: '/', text: '計時器', active: route.path === '/' },
+  { to: inLibrary.value ? route.path : '/f2l', text: '公式庫', active: inLibrary.value },
+  { to: '/training', text: '公式訓練', active: route.path === '/training' },
+  { to: '/history', text: '練習紀錄', active: route.path === '/history' },
+  { to: '/guide', text: '學習指南', active: route.path === '/guide' },
+])
 watch(
   () => route.path,
   () => {
     notationOpen.value = false
   },
 )
-const links = [
-  { to: '/', text: '首頁' },
-  { to: '/f2l', text: 'F2L 公式庫' },
-  { to: '/oll', text: 'OLL 公式庫' },
-  { to: '/pll', text: 'PLL 公式庫' },
-  { to: '/training', text: '公式訓練' },
-  { to: '/history', text: '練習紀錄' },
-  { to: '/guide', text: '學習指南' },
-]
 function applyTheme() {
   document.body.classList.toggle('dark-mode', dark.value)
 }
@@ -35,43 +37,68 @@ watch(dark, (isDark) => {
   writeSetting('theme', isDark ? 'dark' : 'light')
 })
 </script>
+
 <template>
   <div class="app-container">
-    <main class="main-content">
-      <h1>CFOP 公式庫</h1>
-      <nav class="navbar" aria-label="功能導覽">
-        <RouterLink
-          v-for="link in links"
-          :key="link.to"
-          :to="link.to"
-          class="nav-button"
-          exact-active-class="active"
-          >{{ link.text }}</RouterLink
-        >
-        <button id="dark-mode-toggle" type="button" :aria-pressed="dark" @click="dark = !dark">
-          切換{{ dark ? '淺色' : '深色' }}模式
-        </button>
-        <button
-          id="notation-toggle"
-          class="nav-button"
-          type="button"
-          :aria-expanded="notationOpen"
-          aria-controls="notation-panel"
-          @click="notationOpen = !notationOpen"
-        >
-          {{ notationOpen ? '收合說明' : '轉法說明' }}
-        </button>
-      </nav>
+    <a class="skip-link" href="#content-display" @click.prevent="mainContent?.focus()">略過導覽</a>
+    <header class="app-header">
+      <div class="header-inner">
+        <RouterLink to="/" class="brand" aria-label="Magic Cube 計時首頁">
+          <span class="brand-mark" aria-hidden="true"><i v-for="tile in 9" :key="tile"></i></span>
+          <span class="brand-name">Magic Cube</span>
+        </RouterLink>
+        <nav class="navbar" aria-label="功能導覽">
+          <RouterLink
+            v-for="link in links"
+            :key="link.text"
+            :to="link.to"
+            class="nav-button"
+            :class="{ active: link.active }"
+            :aria-current="link.active ? 'page' : undefined"
+            >{{ link.text }}</RouterLink
+          >
+        </nav>
+        <div class="header-actions">
+          <button
+            id="notation-toggle"
+            class="icon-button"
+            type="button"
+            :aria-expanded="notationOpen"
+            :aria-controls="notationOpen ? 'notation-panel' : undefined"
+            aria-haspopup="dialog"
+            @click="notationOpen = true"
+          >
+            <span aria-hidden="true" class="help-icon">?</span
+            ><span class="header-action-label">轉法說明</span
+            ><span class="sr-only mobile-label">轉法說明</span>
+          </button>
+          <button
+            id="dark-mode-toggle"
+            class="icon-button theme-button"
+            type="button"
+            :title="dark ? '切換淺色模式' : '切換深色模式'"
+            :aria-label="dark ? '切換淺色模式' : '切換深色模式'"
+            :aria-pressed="dark"
+            @click="dark = !dark"
+          >
+            <span aria-hidden="true">{{ dark ? '☀' : '☾' }}</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="content-display" ref="mainContent" class="main-content" tabindex="-1">
       <div v-if="error || pending.length" class="storage-warning" role="alert">
-        <span v-if="error">{{ error }}</span>
-        <span v-if="pending.length"> {{ pending.length }} 筆成績尚未儲存，請勿關閉頁面。</span>
+        <div>
+          <span v-if="error">{{ error }}</span>
+          <span v-if="pending.length"> {{ pending.length }} 筆成績尚未儲存，請勿關閉頁面。</span>
+        </div>
         <button class="small-button" type="button" :disabled="busy" @click="retryPending">
           重試儲存
         </button>
       </div>
-      <section id="content-display" class="content"><RouterView /></section>
+      <RouterView />
     </main>
-    <NotationPanel v-if="notationOpen" :open="notationOpen" />
+    <NotationPanel v-if="notationOpen" @close="notationOpen = false" />
     <div v-if="toast" class="copy-toast" role="status">
       <span>{{ toast.message }}</span>
       <button
