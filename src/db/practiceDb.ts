@@ -4,10 +4,11 @@ import {
   type PracticeData,
   type PracticeSession,
   type Solve,
+  type SolvePenalty,
 } from '../types/practice'
 
 const DB_NAME = 'magic-cube-practice'
-const DB_VERSION = 1
+const DB_VERSION = 2
 const STORES = ['sessions', 'solves', 'favorites'] as const
 type StoreName = (typeof STORES)[number]
 let connection: Promise<IDBDatabase> | undefined
@@ -33,6 +34,16 @@ function open(): Promise<IDBDatabase> {
         solves.createIndex('sessionId', 'sessionId')
         solves.createIndex('createdAt', 'createdAt')
         db.createObjectStore('favorites', { keyPath: 'key' })
+      }
+      if (event.oldVersion === 1) {
+        // v1 原本不含罰時及觀察欄位；原樣保留所有既有紀錄，再補上預設值。
+        const cursorRequest = opening.transaction!.objectStore('solves').openCursor()
+        cursorRequest.onsuccess = () => {
+          const cursor = cursorRequest.result
+          if (!cursor) return
+          cursor.update({ ...cursor.value, penalty: 'none', inspectionMs: null })
+          cursor.continue()
+        }
       }
     }
     opening.onblocked = () => {
@@ -111,6 +122,16 @@ export function saveSolve(solve: Solve): Promise<unknown> {
     if (!(await request(tx.objectStore('sessions').get(solve.sessionId))))
       throw new Error('練習場次不存在')
     return request(tx.objectStore('solves').put(solve))
+  })
+}
+
+/** 只更新罰時欄位，保留原始時間；不存在的 ID 不會被重新建立。 */
+export function updateSolvePenalty(id: string, penalty: SolvePenalty): Promise<unknown> {
+  return transaction(['solves'], 'readwrite', async (tx) => {
+    const store = tx.objectStore('solves')
+    const solve = await request<Solve | undefined>(store.get(id))
+    if (!solve) throw new Error('成績不存在')
+    return request(store.put({ ...solve, penalty }))
   })
 }
 

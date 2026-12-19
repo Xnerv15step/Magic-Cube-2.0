@@ -43,3 +43,34 @@ export function filterAlgorithms(
     return codeMatch || matchesSequence(item.algorithm, term)
   })
 }
+
+export type LengthFilter = 'all' | 'short' | 'medium' | 'long'
+export type AlgorithmOrder = 'default' | 'shortest' | 'longest'
+
+/** 只計算原始字串的空白分隔記號數（含 x/y/z）；非正式 HTM，不驗證公式。 */
+export function notationCount(algorithm: string): number {
+  return normalizeMoves(algorithm).length
+}
+export function filterByLength(
+  cases: readonly AlgorithmCase[],
+  length: LengthFilter,
+  order: AlgorithmOrder,
+): AlgorithmCase[] {
+  const matches = cases.filter((item) => {
+    const count = notationCount(item.algorithm)
+    return (
+      length === 'all' ||
+      (length === 'short' && count <= 8) ||
+      (length === 'medium' && count >= 9 && count <= 12) ||
+      (length === 'long' && count >= 13)
+    )
+  })
+  if (order !== 'default') {
+    const direction = order === 'shortest' ? 1 : -1
+    matches.sort(
+      (a, b) =>
+        direction * (notationCount(a.algorithm) - notationCount(b.algorithm)) || a.id - b.id,
+    )
+  }
+  return matches
+}

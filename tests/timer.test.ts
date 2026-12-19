@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { Timer, formatTime } from '../src/services/timer'
+import { Timer, formatTime, formatResult, inspectionPenalty } from '../src/services/timer'
 
 describe('計時器', () => {
   it('使用停止當下的經過時間，而非上一個畫面更新值', () => {
@@ -29,6 +29,43 @@ describe('計時器', () => {
     timer.reset()
     expect(timer.elapsed).toBe(0)
     expect(timer.state).toBe('idle')
+  })
+  it('精準判定觀察邊界及原始還原時間', () => {
+    expect(inspectionPenalty(14999.99)).toBe('none')
+    expect(inspectionPenalty(15000)).toBe('plus2')
+    expect(inspectionPenalty(16999.99)).toBe('plus2')
+    expect(inspectionPenalty(17000)).toBe('dnf')
+    let now = 100
+    const timer = new Timer(() => now)
+    timer.beginInspection()
+    now = 15100
+    expect(timer.elapsed).toBe(15000)
+    timer.start()
+    expect(timer.inspectionMs).toBe(15000)
+    expect(timer.penalty).toBe('plus2')
+    now = 18100
+    expect(timer.stop()).toBe(3000)
+    expect(formatResult(timer.elapsed, timer.penalty)).toBe('00:05.00 (+2)')
+    timer.start()
+    expect(timer.penalty).toBe('none')
+    expect(timer.inspectionMs).toBeNull()
+  })
+  it('DNF 保留原始時間，取消觀察不產生計時', () => {
+    let now = 0
+    const timer = new Timer(() => now)
+    timer.beginInspection()
+    now = 17000
+    timer.start()
+    now = 18000
+    expect(timer.stop()).toBe(1000)
+    expect(timer.penalty).toBe('dnf')
+    expect(formatResult(timer.elapsed, timer.penalty)).toBe('DNF')
+    timer.beginInspection()
+    now = 18001
+    timer.reset()
+    expect(timer.elapsed).toBe(0)
+    expect(timer.state).toBe('idle')
+    expect(timer.penalty).toBe('none')
   })
   it('正確顯示百分秒及跨分鐘的時間', () => {
     expect(formatTime(0)).toBe('00:00.00')

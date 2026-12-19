@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import type { AlgorithmCase, CaseCategory } from '../types/cube'
 import { usePractice } from '../composables/usePractice'
+import { notationCount } from '../services/search'
 import { favoriteKey } from '../types/practice'
 import { useToast } from '../composables/useToast'
 
@@ -38,7 +39,10 @@ const imageUrl = (path: string) => import.meta.env.BASE_URL + path.replace(/^\.\
     </div>
     <div class="card-info">
       <div class="case-heading">
-        <div class="case-code">{{ item.code }}</div>
+        <div class="case-code">
+          {{ item.code }}
+          <small class="case-length">{{ notationCount(item.algorithm) }} 個記號</small>
+        </div>
         <button
           class="favorite-button"
           type="button"

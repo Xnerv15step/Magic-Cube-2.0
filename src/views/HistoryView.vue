@@ -2,8 +2,9 @@
 import { computed, ref, watch } from 'vue'
 import { usePractice } from '../composables/usePractice'
 import { useToast } from '../composables/useToast'
-import { formatTime } from '../services/timer'
-import { practiceStatistics } from '../services/statistics'
+import type { Solve, SolvePenalty } from '../types/practice'
+import { formatResult, formatTime } from '../services/timer'
+import { practiceStatistics, type StatisticalResult } from '../services/statistics'
 import { MAX_BACKUP_BYTES } from '../services/backup'
 
 const practice = usePractice()
@@ -22,7 +23,14 @@ const solves = computed(() =>
     .sort((a, b) => b.createdAt - a.createdAt || b.id.localeCompare(a.id)),
 )
 const stats = computed(() => practiceStatistics(solves.value))
-const format = (value: number | null) => (value === null ? '—' : formatTime(value))
+const format = (value: StatisticalResult) =>
+  value === null ? '—' : value === 'DNF' ? value : formatTime(Math.round(value / 10) * 10)
+async function changePenalty(solve: Solve, event: Event) {
+  const select = event.target as HTMLSelectElement
+  const penalty = select.value as SolvePenalty
+  if (await practice.setSolvePenalty(solve.id, penalty)) show('成績判定已更新')
+  else select.value = solve.penalty
+}
 const dateFormat = new Intl.DateTimeFormat('zh-TW', { dateStyle: 'short', timeStyle: 'short' })
 watch(
   () => activeSession.value.id,
@@ -136,6 +144,7 @@ async function upload(event: Event) {
       <div>
         <dt>紀錄數</dt>
         <dd>{{ stats.count }}</dd>
+        <small>DNF {{ stats.dnfCount }}</small>
       </div>
       <div>
         <dt>最佳成績 (PB)</dt>
@@ -149,9 +158,26 @@ async function upload(event: Event) {
         <dt>近期 Ao12</dt>
         <dd>{{ format(stats.ao12) }}</dd>
       </div>
+      <div>
+        <dt>有效成績平均</dt>
+        <dd>{{ format(stats.mean) }}</dd>
+      </div>
+      <div>
+        <dt>有效成績數</dt>
+        <dd>{{ stats.validCount }}</dd>
+      </div>
+      <div>
+        <dt>最佳 Ao5</dt>
+        <dd>{{ format(stats.bestAo5) }}</dd>
+      </div>
+      <div>
+        <dt>最佳 Ao12</dt>
+        <dd>{{ format(stats.bestAo12) }}</dd>
+      </div>
     </dl>
     <p class="local-note">
-      Ao5 / Ao12：最近 5 / 12 筆成績去掉一個最快與最慢值再取平均，不足筆數則不計算。
+      Ao5 / Ao12：最近 5 / 12 筆成績去掉一個最好與最差結果，兩筆以上 DNF 則平均為 DNF。+2
+      納入成績，PB 與有效平均排除 DNF。
     </p>
   </section>
   <section class="practice-section" aria-labelledby="records-heading">
@@ -161,10 +187,14 @@ async function upload(event: Event) {
     <div v-else class="history-list">
       <article v-for="solve in solves.slice(0, visibleCount)" :key="solve.id" class="history-row">
         <div class="history-time">
-          <strong>{{ formatTime(solve.durationMs) }}</strong><time
-            :datetime="new Date(solve.createdAt).toISOString()"
-            >{{ dateFormat.format(solve.createdAt) }}</time
+          <strong>{{ formatResult(solve.durationMs, solve.penalty) }}</strong>
+          <small v-if="solve.penalty !== 'none'">原始 {{ formatTime(solve.durationMs) }}</small>
+          <small v-if="solve.inspectionMs !== null"
+            >觀察 {{ (solve.inspectionMs / 1000).toFixed(2) }} 秒</small
           >
+          <time :datetime="new Date(solve.createdAt).toISOString()">{{
+            dateFormat.format(solve.createdAt)
+          }}</time>
         </div>
         <button
           type="button"
@@ -174,6 +204,19 @@ async function upload(event: Event) {
         >
           {{ solve.scramble }}
         </button>
+        <div class="history-penalty">
+          <label :for="'penalty-' + solve.id">手動判定</label>
+          <select
+            :id="'penalty-' + solve.id"
+            :value="solve.penalty"
+            :disabled="busy"
+            @change="changePenalty(solve, $event)"
+          >
+            <option value="none">正常</option>
+            <option value="plus2">+2</option>
+            <option value="dnf">DNF</option>
+          </select>
+        </div>
         <button
           class="small-button danger-button"
           type="button"

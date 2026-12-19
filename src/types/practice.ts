@@ -13,10 +13,14 @@ export interface PracticeSession {
   createdAt: number
 }
 
+export type SolvePenalty = 'none' | 'plus2' | 'dnf'
+
 export interface Solve {
   id: string
   sessionId: string
   durationMs: number
+  penalty: SolvePenalty
+  inspectionMs: number | null
   scramble: string
   createdAt: number
 }
@@ -36,7 +40,7 @@ export interface PracticeData {
 
 export interface PracticeBackup extends PracticeData {
   format: 'magic-cube-practice'
-  version: 1
+  version: 2
   exportedAt: number
 }
 

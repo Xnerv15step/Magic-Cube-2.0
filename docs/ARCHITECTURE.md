@@ -9,28 +9,28 @@
 
 ## 計時及打亂
 
-Timer 類別只持有 idle/running/stopped 與毫秒數，依賴單調時鐘 performance.now()。Vue composable 使用 requestAnimationFrame 更新文字，停止時重新取樣，元件卸載後取消畫面更新。長按 Space 不重複觸發；其他互動元件保留原生鍵盤行為。計時中離開頁面先確認，拒絕後維持計時。停止時計入本次開始時的場次並保存當次打亂，成功或失敗均可繼續練習，競賽模式尚未實作。
+Timer 類別只持有 idle/inspecting/running/stopped 與毫秒數，依賴單調時鐘 performance.now()。Vue composable 使用 requestAnimationFrame 更新文字，停止時重新取樣，元件卸載後取消畫面更新。長按 Space 不重複觸發；其他互動元件保留原生鍵盤行為。計時中離開頁面先確認，拒絕後維持計時。停止時計入本次開始時的場次並保存當次打亂，成功或失敗均可繼續練習，觀察模式預設關閉，開啟後依序進入 inspecting、running、stopped；滿 15 秒判 +2，滿 17 秒判 DNF，使用者仍可還原或取消練習。判定在真正開始還原時取樣，觀察與還原分開儲存，不把觀察算入時間。僅為練習模擬，不宣稱完整符合比賽流程。
 
-打亂為休閒練習用隨機轉動序列，禁止相鄰同面與三個同軸轉動。此演算法不等同 WCA random-state scrambling。
+打亂為休閒練習用隨機轉動序列（可選 10/20/25/30 步），禁止相鄰同面與三個同軸轉動。此演算法不等同 WCA random-state scrambling。
 
 ## 公式資料
 
-既有原始公式遷移至 TypeScript 型別陣列；圖片原樣移至 public/images。以類別與 id 作為案例識別。搜尋區分大小寫的轉動語意，並處理不同撇號及小寫寬層轉法。只測試資料讀取、數量和圖片路徑，不驗證公式解法。
+既有原始公式遷移至 TypeScript 型別陣列；圖片原樣移至 public/images。以類別與 id 作為案例識別。搜尋區分大小寫的轉動語意，並處理不同撇號及小寫寬層轉法。依空白分隔的記號數（含整顆換面）進行篩選與排序。只測試資料讀取、數量和圖片路徑，不驗證公式解法。
 
 ## 本地資料
 
-Phase 2 採用原生 IndexedDB，不額外引入 Dexie 或 Pinia。設定仍以 localStorage 儲存 theme 與 practice-session。
+Phase 2 採用原生 IndexedDB，不額外引入 Dexie 或 Pinia。設定仍以 localStorage 儲存 theme、practice-session、inspection-enabled、scramble-length。
 
-| Store     | 主鍵 | 資料                                                                  |
-| --------- | ---- | --------------------------------------------------------------------- |
-| sessions  | id   | 場次名稱、建立時間；預設場次 ID 為 default                            |
-| solves    | id   | sessionId、durationMs、scramble、createdAt；索引 sessionId、createdAt |
-| favorites | key  | category:caseId 複合識別、createdAt                                   |
+| Store     | 主鍵 | 資料                                                                                         |
+| --------- | ---- | -------------------------------------------------------------------------------------------- |
+| sessions  | id   | 場次名稱、建立時間；預設場次 ID 為 default                                                   |
+| solves    | id   | sessionId、durationMs、penalty、inspectionMs、scramble、createdAt；索引 sessionId、createdAt |
+| favorites | key  | category:caseId 複合識別、createdAt                                                          |
 
-- `src/db/practiceDb.ts` 管理版本（v1）及交易，成功以 transaction complete 為準，未來遷移只能修改 upgrade transaction，不清空既有資料。
+- `src/db/practiceDb.ts` 管理版本（v2）及交易；v1 升級使用 cursor 補上 penalty: none、inspectionMs: null，其他資料原樣保留，成功以 transaction complete 為準，未來遷移只能修改 upgrade transaction，不清空既有資料。
 - `usePractice` 使用 Vue provide/inject、shallowRef 快照及序列化操作，分頁重新聚焦時更新。資料庫失敗仍可計時，未提交成績放在記憶體待儲存清單，重試保留相同 ID。
-- `services/backup.ts` 驗證外部 JSON 格式版本、欄位、主鍵唯一及成績關聯。合併匯入在單一交易內完成，同 ID 保留本機資料，不覆寫也不清空。備份資料不包含主題與目前場次偏好。
-- `services/statistics.ts` 負責 PB 及近期 Ao5/Ao12，目前所有成績為普通有效成績，尚未提供 Inspection、+2 或 DNF。
+- `services/backup.ts` 驗證外部 JSON 格式版本、欄位、主鍵唯一及成績關聯。合併匯入在單一交易內完成，同 ID 保留本機資料，不覆寫也不清空。新版匯出 v2、支援 v1 舊備份升級；備份資料不包含本地偏好。
+- `services/statistics.ts` 負責有效成績、PB、平均、近期及最佳 Ao5/Ao12；+2 只改計算值，保留原始時間，DNF 可作一個最差值，兩筆以上 DNF 則平均為 DNF。手動判定只更新 penalty 欄位。練習規則參考 WCA A4d、9f8–9f9，不模擬多重罰時、DNS 或完整競賽程序。
 - 列表每次顯示 20 筆，可載入更多；目前資料量預期較小，因此採完整本機快照，必要時再評估索引分頁與增量統計。
 
 ## 測試與部署
