@@ -1,6 +1,6 @@
 # 魔方 CFOP 公式練習網站
 
-Magic-Cube 是一個免費、無須註冊的 CFOP 公式查詢與魔術方塊練習工具。此分支是 3.0 的 Phase 7 開發版本，尚未正式發布。
+Magic-Cube 是一個免費、無須註冊的 CFOP 公式查詢與魔術方塊練習工具。此分支是 3.0.0-rc.1 候選發布版本（Phase 8），尚未正式發布。
 
 ## 功能
 
@@ -81,6 +81,7 @@ tests/              單元測試與瀏覽器測試
 - [技術架構](docs/ARCHITECTURE.md)
 - [開發路線圖](ROADMAP.md)
 - [更新紀錄](CHANGELOG.md)
+- [發布驗收與回復檢查表](docs/RELEASE.md)
 
 ## 本地資料使用注意事項
 
