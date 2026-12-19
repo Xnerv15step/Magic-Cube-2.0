@@ -1,6 +1,6 @@
 # 魔方 CFOP 公式練習網站
 
-Magic-Cube 是一個免費、無須註冊的 CFOP 公式查詢與魔術方塊練習工具。此分支是 3.0.0-rc.2 候選發布版本（Phase 8），尚未正式發布。
+Magic-Cube 是一個免費、無須註冊的 CFOP 公式查詢與魔術方塊練習工具。目前程式版本為 3.0.0，正式網站：[Magic-Cube](https://xnerv15step.github.io/Magic-Cube-2.0/)。
 
 ## 功能
 
@@ -39,7 +39,6 @@ Magic-Cube 是一個免費、無須註冊的 CFOP 公式查詢與魔術方塊練
 ```bash
 git clone https://github.com/Xnerv15step/Magic-Cube-2.0.git
 cd Magic-Cube-2.0
-# 若查看開發中的 3.0，切換至該 PR 的開發分支
 npm ci
 npm run dev
 ```
@@ -89,8 +88,8 @@ IndexedDB 依據網站來源與瀏覽器設定檔隔離，不需要伺服器或�
 
 ## 部署
 
-目前正式版本維持不動。開發分支測試完成、合併後，若要使用 GitHub Actions 靜態發布，需先確認 GitHub Pages 的來源設定為 GitHub Actions，再於 main 手動執行 Deploy GitHub Pages workflow。不可將未建置的 Vue 原始碼直接當成正式網站部署。
+正式網站沿用原有 GitHub Pages 網址，來源設定為 GitHub Actions。開發分支測試完成後，透過 PR 合併至 main，再手動執行 Deploy GitHub Pages workflow；工作流程通過完整測試後才發布 dist/。舊版程式碼保留於 `backup/v2.0-pre-3.0` 分支。不可將未建置的 Vue 原始碼直接當成正式網站部署。
 
 ## 授權與素材
 
-原版 README 標示 MIT License，但尚未有正式 LICENSE 檔；待作者確認後補齊。原始公式與圖片內容維持原樣，第三方素材來源及再散布權利待作者補充，並非由本次遷移重新授權。
+原版 README 標示 MIT License，但尚未有正式 LICENSE 檔；待作者確認後補齊。原始公式與圖片內容維持原樣，作者確認可維持既有公開使用。第三方素材來源與授權文件仍待補齊；本次改版不另行授權。
