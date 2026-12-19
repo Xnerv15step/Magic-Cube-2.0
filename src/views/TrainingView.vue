@@ -125,149 +125,204 @@ async function rate(rating: ReviewRating) {
 </script>
 
 <template>
-  <h2 class="page-title">公式訓練</h2>
-  <section class="practice-section" aria-labelledby="training-progress-heading">
-    <h3 id="training-progress-heading">學習進度</h3>
-    <p v-if="!ready" class="local-note">本地學習資料尚未載入，仍可瀏覽題目。</p>
-    <dl v-else class="practice-stats">
-      <div>
-        <dt>已練習</dt>
-        <dd data-testid="learning-reviewed">{{ stats.reviewed }} / {{ stats.total }}</dd>
-      </div>
-      <div>
-        <dt>自評熟練</dt>
-        <dd data-testid="learning-familiar">{{ stats.familiar }}</dd>
-      </div>
-      <div>
-        <dt>待複習</dt>
-        <dd data-testid="learning-due">{{ stats.due }}</dd>
-      </div>
-      <div>
-        <dt>未練習</dt>
-        <dd>{{ stats.total - stats.reviewed }}</dd>
-      </div>
-    </dl>
-  </section>
-  <section class="practice-section" aria-labelledby="training-settings-heading">
-    <h3 id="training-settings-heading">練習設定</h3>
-    <div class="practice-controls">
-      <label for="training-category">公式分類</label>
-      <select id="training-category" v-model="category" :disabled="saving" @change="resetSelection">
-        <option value="all">全部分類</option>
-        <option v-for="entry in categories" :key="entry" :value="entry">{{ entry }}</option>
-      </select>
-      <label for="training-pool">練習範圍</label>
-      <select id="training-pool" v-model="pool" :disabled="saving" @change="resetSelection">
-        <option value="all">全部案例</option>
-        <option value="favorites" :disabled="!ready">我的收藏</option>
-        <option value="due" :disabled="!ready">待複習</option>
-        <option value="new" :disabled="!ready">未練習</option>
-      </select>
-      <label for="training-case">選擇案例</label>
-      <select
-        id="training-case"
-        v-model="selectedKey"
-        :disabled="saving || !available.length"
-        @change="clearCurrent"
-      >
-        <option value="">隨機抽題</option>
-        <option v-for="entry in available" :key="entry.key" :value="entry.key">
-          {{ entry.category }} {{ entry.item.code }}
-        </option>
-      </select>
+  <header class="page-heading">
+    <div>
+      <h1>公式訓練</h1>
+      <p>回想原公式，再揭示答案並自評熟練度。</p>
     </div>
-    <p class="local-note">
-      符合範圍：{{ available.length }} 組案例。先回想或實際轉動魔方，再揭示公式並自評。
-    </p>
-    <button
-      v-if="!current"
-      class="small-button"
-      type="button"
-      :disabled="saving || !available.length"
-      @click="nextQuestion"
-    >
-      開始練習
-    </button>
-    <p v-if="!available.length" class="empty-state">
-      目前沒有符合範圍的案例，請調整練習範圍或等候複習時間。
-    </p>
-  </section>
-  <section
-    v-if="current"
-    class="practice-section training-question"
-    aria-labelledby="training-case-title"
-  >
-    <h3 id="training-case-title">{{ current.category }} {{ current.item.code }}</h3>
-    <CaseImage
-      class="training-image"
-      :path="current.item.image"
-      :code="current.item.code"
-      :size="200"
-      eager
-    />
-    <p v-if="!ready" class="local-note">本地學習資料尚未載入。</p>
-    <p v-else-if="currentProgress" class="local-note">
-      累計自評 {{ currentProgress.reviewCount }} 次 · {{ ratingLabels[currentProgress.lastRating] }}
-    </p>
-    <p v-else class="local-note">尚無此案例的學習紀錄</p>
-    <p v-if="currentProgress && !saved" class="local-note">
-      下次複習：{{ nextReview.format(currentProgress.dueAt) }}
-    </p>
-    <div v-if="!revealed" class="practice-controls">
-      <button type="button" class="refresh-button" @click="revealed = true">揭示公式</button>
-    </div>
-    <div v-else class="training-answer">
-      <button
-        class="case-algorithm"
-        type="button"
-        aria-label="複製訓練公式"
-        @click="copy(current.item.algorithm, '已複製公式')"
-      >
-        {{ current.item.algorithm }}
-      </button>
-      <h4>這次練習的熟悉程度</h4>
-      <div class="practice-controls training-ratings">
+  </header>
+  <div class="training-layout">
+    <div class="training-workspace">
+      <section class="practice-section" aria-labelledby="training-settings-heading">
+        <h2 id="training-settings-heading">練習設定</h2>
+        <div class="training-controls">
+          <div class="field-stack">
+            <label for="training-category">公式分類</label>
+            <select
+              id="training-category"
+              v-model="category"
+              :disabled="saving"
+              @change="resetSelection"
+            >
+              <option value="all">全部分類</option>
+              <option v-for="entry in categories" :key="entry" :value="entry">{{ entry }}</option>
+            </select>
+          </div>
+          <div class="field-stack">
+            <label for="training-pool">練習範圍</label>
+            <select id="training-pool" v-model="pool" :disabled="saving" @change="resetSelection">
+              <option value="all">全部案例</option>
+              <option value="favorites" :disabled="!ready">我的收藏</option>
+              <option value="due" :disabled="!ready">待複習</option>
+              <option value="new" :disabled="!ready">未練習</option>
+            </select>
+          </div>
+          <div class="field-stack">
+            <label for="training-case">選擇案例</label>
+            <select
+              id="training-case"
+              v-model="selectedKey"
+              :disabled="saving || !available.length"
+              @change="clearCurrent"
+            >
+              <option value="">隨機抽題</option>
+              <option v-for="entry in available" :key="entry.key" :value="entry.key">
+                {{ entry.category }} {{ entry.item.code }}
+              </option>
+            </select>
+          </div>
+        </div>
+        <p class="local-note">符合範圍：{{ available.length }} 組案例。</p>
         <button
-          class="small-button"
+          v-if="!current"
+          class="small-button primary-button"
           type="button"
-          :disabled="!ready || busy || saving || !!saved"
-          @click="rate('again')"
+          :disabled="saving || !available.length"
+          @click="nextQuestion"
         >
-          不熟悉
+          開始練習
         </button>
-        <button
-          class="small-button"
-          type="button"
-          :disabled="!ready || busy || saving || !!saved"
-          @click="rate('hard')"
-        >
-          有點熟悉
-        </button>
-        <button
-          class="small-button"
-          type="button"
-          :disabled="!ready || busy || saving || !!saved"
-          @click="rate('good')"
-        >
-          熟練
-        </button>
-      </div>
-      <p v-if="saved" class="training-saved" aria-live="polite">
-        已儲存：{{ ratingLabels[saved.lastRating] }}。下次複習：{{ nextReview.format(saved.dueAt) }}
-      </p>
-      <p v-else class="local-note">
-        自評不驗證轉法；不熟悉 10 分鐘後複習，有點熟悉 1 天後，連續熟練逐步延長至 90 天。
-      </p>
-    </div>
-    <div class="practice-controls">
-      <button
-        class="small-button"
-        type="button"
-        :disabled="saving || !available.length"
-        @click="nextQuestion"
+        <p v-if="!available.length" class="empty-state">
+          目前沒有符合範圍的案例，請調整練習範圍或等候複習時間。
+        </p>
+      </section>
+      <section
+        v-if="current"
+        class="practice-section training-question"
+        :class="'category-' + current.category.toLowerCase()"
+        aria-labelledby="training-case-title"
       >
-        {{ selectedKey ? '再練此題' : '下一題' }}
-      </button>
+        <h3 id="training-case-title">{{ current.category }} {{ current.item.code }}</h3>
+        <CaseImage
+          class="training-image"
+          :path="current.item.image"
+          :code="current.item.code"
+          :size="240"
+          eager
+        />
+        <p v-if="!ready" class="local-note">本地學習資料尚未載入。</p>
+        <p v-else-if="currentProgress" class="local-note">
+          累計自評 {{ currentProgress.reviewCount }} 次 ·
+          {{ ratingLabels[currentProgress.lastRating] }}
+        </p>
+        <p v-else class="local-note">尚無此案例的學習紀錄</p>
+        <p v-if="currentProgress && !saved" class="local-note">
+          下次複習：{{ nextReview.format(currentProgress.dueAt) }}
+        </p>
+        <div v-if="!revealed" class="practice-controls">
+          <button type="button" class="refresh-button" @click="revealed = true">揭示公式</button>
+        </div>
+        <div v-else class="training-answer">
+          <button
+            class="case-algorithm"
+            type="button"
+            aria-label="複製訓練公式"
+            @click="copy(current.item.algorithm, '已複製公式')"
+          >
+            {{ current.item.algorithm }}
+          </button>
+          <h4>這次練習的熟悉程度</h4>
+          <div class="practice-controls training-ratings">
+            <button
+              class="small-button rating-button rating-again"
+              type="button"
+              :disabled="!ready || busy || saving || !!saved"
+              @click="rate('again')"
+            >
+              不熟悉
+            </button>
+            <button
+              class="small-button rating-button rating-hard"
+              type="button"
+              :disabled="!ready || busy || saving || !!saved"
+              @click="rate('hard')"
+            >
+              有點熟悉
+            </button>
+            <button
+              class="small-button rating-button rating-good"
+              type="button"
+              :disabled="!ready || busy || saving || !!saved"
+              @click="rate('good')"
+            >
+              熟練
+            </button>
+          </div>
+          <p v-if="saved" class="training-saved" aria-live="polite">
+            已儲存：{{ ratingLabels[saved.lastRating] }}。下次複習：{{
+              nextReview.format(saved.dueAt)
+            }}
+          </p>
+          <p v-else class="local-note">依照這次練習的實際情況選擇熟練度。</p>
+        </div>
+        <div class="practice-controls">
+          <button
+            class="small-button"
+            type="button"
+            :disabled="saving || !available.length"
+            @click="nextQuestion"
+          >
+            {{ selectedKey ? '再練此題' : '下一題' }}
+          </button>
+        </div>
+      </section>
     </div>
-  </section>
+    <aside class="training-sidebar">
+      <section class="practice-section" aria-labelledby="training-progress-heading">
+        <h2 id="training-progress-heading">學習進度</h2>
+        <p v-if="!ready" class="local-note">本地學習資料尚未載入，仍可瀏覽題目。</p>
+        <dl v-else class="practice-stats learning-stats">
+          <div>
+            <dt>已練習</dt>
+            <dd data-testid="learning-reviewed">{{ stats.reviewed }} / {{ stats.total }}</dd>
+          </div>
+          <div>
+            <dt>自評熟練</dt>
+            <dd data-testid="learning-familiar">{{ stats.familiar }}</dd>
+          </div>
+          <div>
+            <dt>待複習</dt>
+            <dd data-testid="learning-due">{{ stats.due }}</dd>
+          </div>
+          <div>
+            <dt>未練習</dt>
+            <dd>{{ stats.total - stats.reviewed }}</dd>
+          </div>
+        </dl>
+        <div v-if="ready" class="learning-progress">
+          <div class="section-heading">
+            <span>已練習比例</span
+            ><strong
+              >{{ stats.total ? Math.round((stats.reviewed / stats.total) * 100) : 0 }}%</strong
+            >
+          </div>
+          <progress
+            :value="stats.reviewed"
+            :max="stats.total || 1"
+            aria-label="已練習比例"
+          ></progress>
+        </div>
+        <p class="local-note">待複習只計算已練習且期限已到的案例。</p>
+      </section>
+
+      <section class="practice-section">
+        <h2>複習規則</h2>
+        <dl class="review-rules">
+          <div>
+            <dt class="rating-again">不熟悉</dt>
+            <dd>10 分鐘後</dd>
+          </div>
+          <div>
+            <dt class="rating-hard">有點熟悉</dt>
+            <dd>1 天後</dd>
+          </div>
+          <div>
+            <dt class="rating-good">熟練</dt>
+            <dd>1～90 天後</dd>
+          </div>
+        </dl>
+        <p class="local-note">連續熟練會逐步拉長間隔，自評不驗證公式正確性。</p>
+      </section>
+    </aside>
+  </div>
 </template>

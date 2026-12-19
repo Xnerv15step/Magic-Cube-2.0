@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
+import { navigateCategory } from './navigation'
 
 test('計時自動儲存本次打亂、Session、重新整理後仍保留', async ({ page }) => {
   await page.goto('./#/history')
@@ -37,11 +38,11 @@ test('收藏以分類及 ID 識別，重新整理及篩選仍有效', async ({ p
   await page.reload()
   await page.getByLabel('只顯示收藏').check()
   await expect(page.locator('.formula-card')).toHaveCount(1)
-  await page.getByRole('link', { name: 'OLL 公式庫' }).click()
+  await navigateCategory(page, 'OLL')
   await expect(page.getByRole('heading', { name: 'OLL 公式庫' })).toBeVisible()
   await page.getByLabel('只顯示收藏').check()
   await expect(page.locator('.formula-card')).toHaveCount(0)
-  await page.getByRole('link', { name: 'F2L 公式庫' }).click()
+  await navigateCategory(page, 'F2L')
   await expect(page.getByRole('heading', { name: 'F2L 公式庫' })).toBeVisible()
   await page.getByLabel('只顯示收藏').check()
   await page.getByRole('button', { name: '取消收藏 F01' }).click()

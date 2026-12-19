@@ -1,0 +1,864 @@
+/* 計時工作台 */
+.timer-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(285px, 340px);
+  gap: var(--space-4);
+  align-items: start;
+}
+.timer-layout.focus-mode {
+  display: block;
+  max-width: 1050px;
+  margin-inline: auto;
+}
+.timer-workspace,
+.timer-sidebar,
+.training-workspace,
+.training-sidebar {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.timer-surface {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.timer-surface::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 4px;
+  background: var(--cube-yellow);
+}
+.scramble-container {
+  padding: var(--space-5);
+  text-align: center;
+}
+.scramble-container .section-heading {
+  align-items: center;
+  text-align: left;
+}
+.scramble-container .section-heading h2 {
+  border-left: 4px solid var(--cube-blue);
+  padding-left: 0.6rem;
+}
+.scramble-text {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  margin: 0.9rem auto 0;
+  padding: 0.7rem 0.8rem;
+  font: 550 clamp(1rem, 1.85vw, 1.2rem)/1.9 var(--mono);
+  word-spacing: 0.15em;
+  overflow-wrap: anywhere;
+  border: 1px solid transparent;
+  background: var(--surface-raised);
+}
+.scramble-text:hover {
+  border-color: var(--accent-border) !important;
+}
+.scramble-copy {
+  margin-top: 0.15rem;
+}
+.timer-container {
+  text-align: center;
+  border-top: 1px solid var(--border-color);
+  padding: 1.6rem 1rem 1.4rem;
+  background-image:
+    linear-gradient(to bottom, var(--surface) 10%, transparent 80%),
+    linear-gradient(var(--chart-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--chart-grid) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    52px 52px,
+    52px 52px;
+  background-position: center;
+}
+.timer-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+.state-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+  background: currentColor;
+}
+.timer-running .timer-state,
+.timer-running .timer-display {
+  color: var(--success-color);
+}
+.timer-inspecting .timer-state,
+.timer-inspecting .timer-display {
+  color: var(--warning-color);
+}
+.timer-display {
+  color: var(--text-primary);
+  font: 650 clamp(3.1rem, 7.9vw, 7.3rem)/1.15 var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.075em;
+  margin: 0.55rem 0 1.1rem;
+  overflow-wrap: anywhere;
+}
+.timer-fraction {
+  font-size: 0.68em;
+  letter-spacing: -0.06em;
+  color: var(--text-secondary);
+}
+.timer-running .timer-fraction {
+  color: inherit;
+}
+.timer-penalty-mark {
+  display: inline-block;
+  font-size: 0.33em;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--warning-color);
+}
+.timer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+.timer-button {
+  min-width: 200px;
+  min-height: 50px;
+  font-size: 1rem;
+  padding: 0.75rem 1.2rem;
+}
+.timer-running .timer-button {
+  background: var(--danger-color);
+  border-color: var(--danger-color);
+  color: var(--surface);
+}
+.timer-running .timer-button:hover:not(:disabled) {
+  background: var(--danger-soft);
+  color: var(--danger-color);
+}
+.inspection-message {
+  font-size: 0.875rem;
+  margin: 0.3rem 0 1rem;
+  color: var(--warning-color);
+}
+.keyboard-hint {
+  margin: 0.75rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+.timer-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border-color);
+  padding: 0.5rem 1.2rem;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+}
+.timer-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+.metric {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border-color);
+  border-top: 3px solid var(--cube-blue);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  min-width: 0;
+}
+.metric-yellow {
+  border-top-color: var(--cube-yellow);
+}
+.metric-red {
+  border-top-color: var(--cube-red);
+}
+.metric-blue dd {
+  color: var(--accent-text);
+}
+.session-overview {
+  display: grid;
+}
+.session-overview > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.7rem 0;
+  font-size: 0.85rem;
+}
+.session-overview > div:last-child {
+  border: 0;
+}
+.session-overview dt {
+  color: var(--text-secondary);
+}
+.session-overview dd {
+  margin: 0;
+  text-align: right;
+  font-family: var(--mono);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.recent-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.recent-list li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.75rem 0.6rem;
+  font-size: 0.85rem;
+  border-bottom: 1px solid var(--border-color);
+}
+.recent-list li:last-child {
+  border-bottom: 0;
+}
+.recent-list .latest {
+  border-left: 3px solid var(--accent-color);
+  background: var(--accent-soft);
+  padding-left: calc(0.6rem - 3px);
+}
+.recent-list strong {
+  font: 650 0.95rem/1.4 var(--mono);
+  overflow-wrap: anywhere;
+}
+.recent-list time,
+.attempt-number {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+.focus-mode .timer-container {
+  padding-block: clamp(2rem, 7vh, 4rem);
+}
+/* 公式庫：幾何分類色塊同時呈現真實練習進度。 */
+.category-navigation {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-5);
+  background: var(--surface);
+  overflow: hidden;
+}
+.category-module {
+  display: flex;
+  min-width: 0;
+  color: var(--text-primary);
+  text-decoration: none;
+  border-right: 2px solid var(--border-strong);
+}
+.category-module:last-child {
+  border-right: 0;
+}
+.category-module:hover,
+.category-module.selected {
+  background: var(--accent-soft);
+  text-decoration: none;
+}
+.category-module:focus-visible {
+  outline-offset: -4px;
+}
+.category-block {
+  flex: 0 0 76px;
+  display: grid;
+  place-content: center;
+  background: var(--category-color);
+  color: var(--category-ink);
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+}
+.category-detail {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.9rem 1rem;
+  gap: 0.4rem;
+}
+.category-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+}
+.category-heading strong {
+  font-size: 0.95rem;
+}
+.category-heading small,
+.category-progress {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+.category-track {
+  height: 5px;
+  background: var(--border-color);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.category-track > span {
+  display: block;
+  height: 100%;
+  background: var(--category-color);
+}
+.formula-title {
+  margin: 0.25rem 0 0.8rem;
+}
+.formula-title h2 {
+  font-size: 1.25rem;
+  border-left: 4px solid var(--category-color);
+  padding-left: 0.65rem;
+}
+.formula-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+}
+.search-container {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.search-container input {
+  width: 100%;
+  min-height: 44px;
+  font-size: 0.9rem;
+}
+.formula-filters {
+  flex: 0 1 auto;
+  align-items: stretch;
+  gap: 0.55rem;
+}
+.formula-filters .field-inline {
+  flex-wrap: nowrap;
+}
+.favorite-filter {
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.7rem;
+  color: var(--text-primary) !important;
+}
+.formula-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+.formula-card {
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0.55rem;
+}
+.case-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.case-code {
+  font-size: 1.1rem;
+  font-weight: 760;
+  overflow-wrap: anywhere;
+}
+.favorite-button {
+  background: transparent;
+  border-color: transparent;
+  min-width: 40px;
+  padding: 0;
+  color: var(--text-secondary);
+  font-size: 1.35rem;
+}
+.favorite-button[aria-pressed='true'] {
+  color: var(--warning-color);
+}
+.formula-card .case-image {
+  aspect-ratio: 2.05;
+  min-height: 135px;
+  max-height: 162px;
+}
+.formula-card .case-image img {
+  width: 132px;
+}
+.case-algorithm {
+  border-color: var(--border-color);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.75rem 0.6rem;
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  text-align: left;
+  font: 550 0.92rem/1.65 var(--mono);
+  overflow-wrap: anywhere;
+  min-height: 54px;
+  flex-grow: 1;
+}
+.algorithm-text {
+  min-width: 0;
+}
+.copy-hint {
+  font: 600 0.72rem/1.5 var(--font);
+  color: var(--accent-text);
+  flex-shrink: 0;
+}
+.case-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+.case-progress.rating-again,
+.rating-again {
+  color: var(--danger-color);
+}
+.case-progress.rating-hard,
+.rating-hard {
+  color: var(--warning-color);
+}
+.case-progress.rating-good,
+.rating-good {
+  color: var(--success-color);
+}
+.case-train-link {
+  display: inline-flex;
+  min-height: 40px;
+  justify-content: center;
+  align-items: center;
+  padding: 0.55rem 0.65rem;
+  font-size: 0.875rem;
+  font-weight: 650;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-sm);
+}
+.case-train-link:hover {
+  text-decoration: none;
+  border-color: var(--accent-color);
+}
+.formula-section > .empty-state {
+  padding-block: 2rem;
+}
+/* 訓練工作台 */
+.training-layout {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+  gap: var(--space-4);
+}
+.training-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin: 0.8rem 0 0;
+}
+.training-question {
+  position: relative;
+  border-top: 4px solid var(--category-color, var(--accent-color));
+  text-align: center;
+}
+.training-question h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.8rem;
+}
+.training-image {
+  margin: 0 auto 1rem;
+  padding: 0.75rem;
+  max-width: 560px;
+  min-height: 245px;
+}
+.training-image img {
+  width: min(240px, 100%);
+}
+.training-question .practice-controls {
+  justify-content: center;
+  margin-top: 0.75rem;
+}
+.training-question .refresh-button {
+  width: min(100%, 360px);
+  min-height: 46px;
+}
+.training-answer .case-algorithm {
+  margin: 0 auto 1rem;
+  width: min(100%, 560px);
+  justify-content: center;
+  text-align: center;
+}
+.training-ratings {
+  gap: 0.5rem;
+}
+.training-ratings button {
+  flex: 1 1 110px;
+  max-width: 170px;
+  min-height: 44px;
+}
+.rating-button.rating-again {
+  background: var(--danger-soft);
+  border-color: var(--danger-color);
+}
+.rating-button.rating-hard {
+  background: var(--warning-soft);
+  border-color: var(--warning-color);
+}
+.rating-button.rating-good {
+  background: var(--success-soft);
+  border-color: var(--success-color);
+}
+.training-saved {
+  color: var(--success-color);
+  background: var(--success-soft);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem;
+  margin: 0.8rem 0;
+  font-size: 0.9rem;
+}
+.learning-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.learning-progress {
+  margin: 1rem 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+.learning-progress progress {
+  width: 100%;
+  accent-color: var(--accent-color);
+  height: 10px;
+}
+.review-rules > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.65rem 0;
+}
+.review-rules dt {
+  font-weight: 650;
+}
+.review-rules dd {
+  color: var(--text-secondary);
+  margin: 0;
+}
+/* 紀錄與學習指南 */
+.history-management {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.history-management > .practice-section,
+.main-content > .practice-section {
+  margin-bottom: var(--space-4);
+}
+.session-forms {
+  display: grid;
+  gap: 0.8rem;
+}
+.session-forms .practice-controls {
+  align-items: flex-end;
+}
+.session-forms label {
+  width: 100%;
+}
+.session-forms input {
+  flex: 1 1 150px;
+  min-width: 0;
+}
+.history-list {
+  display: grid;
+  gap: 0.6rem;
+}
+.history-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.7fr) minmax(0, 2fr) minmax(95px, auto) auto;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.7rem 0.2rem 1rem;
+}
+.history-row:last-child {
+  border-bottom: 0;
+}
+.history-time {
+  display: grid;
+  gap: 0.2rem;
+}
+.history-time strong {
+  font: 650 1.05rem/1.5 var(--mono);
+  overflow-wrap: anywhere;
+}
+.history-time small,
+.history-time time {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+.history-scramble {
+  text-align: left;
+  justify-content: flex-start;
+  min-width: 0;
+  padding: 0.65rem;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  background: var(--surface-raised);
+  font: 500 0.85rem/1.7 var(--mono);
+}
+.history-penalty {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+.danger-button {
+  color: var(--danger-color);
+}
+.danger-button:hover:not(:disabled) {
+  background: var(--danger-soft);
+  border-color: var(--danger-color);
+}
+.guide-page > .guide-section {
+  margin: 0 0 var(--space-4);
+  line-height: 1.7;
+}
+.guide-section p {
+  margin: 0.5rem 0;
+}
+.guide-section ul {
+  padding-left: 1.35rem;
+}
+.guide-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding: 0;
+  margin: 1rem 0;
+}
+.guide-steps li {
+  padding: 0.95rem;
+  border: 1px solid var(--border-color);
+  border-top: 4px solid var(--category-color);
+  background: var(--surface-raised);
+  border-radius: var(--radius-md);
+}
+.guide-steps h3 {
+  font-size: 1rem;
+}
+.guide-steps li p {
+  font-size: 0.88rem;
+  margin: 0.65rem 0;
+}
+.guide-steps li a {
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+.guide-section input[type='search'] {
+  display: block;
+  width: min(100%, 420px);
+  margin-top: 0.25rem;
+}
+.guide-feedback {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+.guide-section [role='status'] {
+  background: var(--surface-raised);
+  padding: 0.65rem;
+  border-radius: 4px;
+}
+/* 響應式排列只改版面，不複製元件或資料。 */
+@media (max-width: 1180px) {
+  .formula-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .guide-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 950px) {
+  .timer-layout,
+  .training-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .timer-sidebar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .training-sidebar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .category-block {
+    flex-basis: 60px;
+    font-size: 1rem;
+  }
+  .category-detail {
+    padding: 0.7rem;
+  }
+  .formula-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .timer-display {
+    font-size: clamp(3rem, 11vw, 6.5rem);
+  }
+}
+@media (max-width: 720px) {
+  .formula-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .timer-sidebar,
+  .training-sidebar,
+  .history-management {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .category-navigation {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .category-module {
+    flex-direction: column;
+  }
+  .category-block {
+    flex-basis: auto;
+    padding: 0.45rem;
+  }
+  .category-detail {
+    padding: 0.55rem;
+    gap: 0.35rem;
+  }
+  .category-heading strong {
+    font-size: 0.8rem;
+  }
+  .category-heading small,
+  .category-progress {
+    font-size: 0.7rem;
+  }
+  .timer-metrics {
+    gap: 0.4rem;
+  }
+  .metric {
+    padding: 0.65rem 0.45rem;
+  }
+  .metric dt {
+    font-size: 0.75rem;
+  }
+  .metric dd {
+    font-size: clamp(0.88rem, 3.85vw, 1.25rem);
+  }
+  .scramble-container {
+    padding: 0.8rem;
+  }
+  .scramble-container .section-heading {
+    align-items: flex-start;
+  }
+  .scramble-container .practice-controls {
+    justify-content: flex-start;
+  }
+  .scramble-text {
+    padding: 0.65rem 0.25rem;
+  }
+  .timer-display {
+    font-size: clamp(2.8rem, 11.5vw, 6.5rem);
+  }
+  .timer-button {
+    min-width: min(100%, 220px);
+  }
+  .timer-footer {
+    padding: 0.6rem 0.8rem;
+  }
+  .training-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .training-controls .field-stack:last-child {
+    grid-column: 1 / -1;
+  }
+  .training-image {
+    min-height: 210px;
+  }
+  .training-image img {
+    width: 195px;
+  }
+  .history-row {
+    grid-template-columns: minmax(0, 1fr) minmax(95px, auto) auto;
+    gap: 0.5rem;
+  }
+  .history-scramble {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .history-penalty {
+    align-self: center;
+  }
+  .history-row .danger-button {
+    align-self: end;
+  }
+  .session-forms .practice-controls button {
+    align-self: end;
+  }
+}
+@media (max-width: 530px) {
+  .formula-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .formula-card {
+    padding: 0.75rem;
+  }
+  .formula-card .case-image {
+    min-height: 148px;
+    max-height: 160px;
+    aspect-ratio: auto;
+  }
+  .formula-card .case-image img {
+    width: 142px;
+  }
+  .formula-filters {
+    width: 100%;
+    gap: 0.5rem;
+  }
+  .formula-filters .field-inline {
+    flex: 1 1 145px;
+    flex-wrap: wrap;
+  }
+  .formula-filters .field-inline select {
+    flex: 1;
+  }
+  .guide-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .history-row {
+    grid-template-columns: minmax(0, 1fr) minmax(84px, auto) auto;
+  }
+  .history-time strong {
+    font-size: 0.93rem;
+  }
+  .history-row .danger-button {
+    padding-inline: 0.65rem;
+  }
+  .keyboard-hint {
+    display: none;
+  }
+}
