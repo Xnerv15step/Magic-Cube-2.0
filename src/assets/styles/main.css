@@ -6,14 +6,14 @@
   --bg-color: #ffffff;
   --text-primary: #333333;
   --text-secondary: #666666;
-  --accent-color: #4287f5;        /* 主題藍色 */
+  --accent-color: #4287f5; /* 主題藍色 */
   --accent-hover: #3366cc;
-  --danger-color: #dc3545;        /* 計時中紅色 */
+  --danger-color: #dc3545; /* 計時中紅色 */
   --sidebar-bg: #f9f9f9;
   --card-bg: #ffffff;
   --border-color: #eeeeee;
   --input-bg: #ffffff;
-  --formula-text: #000000;        /* 公式黑色 */
+  --formula-text: #000000; /* 公式黑色 */
   --formula-bg: #f6f86d;
   --scramble-bg: #f0f7ff;
 }
@@ -28,9 +28,8 @@ body.dark-mode {
   --border-color: #444444;
   --input-bg: #333333;
   --scramble-bg: #1a2635;
-  --formula-bg: #00ccff;
-  --formula-text: #ffffff;       /* 公式白色 */
-
+  --formula-bg: #163b4a;
+  --formula-text: #ffffff; /* 公式白色 */
 }
 
 /* ==========================================================================
@@ -39,18 +38,22 @@ body.dark-mode {
 body {
   background-color: var(--bg-color);
   color: var(--text-primary);
-  transition: background 0.3s, color 0.3s;
+  transition:
+    background 0.3s,
+    color 0.3s;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 .app-container {
   display: flex;
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .main-content {
   flex: 1;
+  min-width: 0;
   padding: 1rem 2rem;
   overflow-y: auto;
   text-align: center;
@@ -117,7 +120,9 @@ body {
   border: 2px solid var(--border-color);
   border-radius: 25px;
   outline: none;
-  transition: border-color 0.3s, box-shadow 0.3s;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
 }
 
 #formula-search:focus {
@@ -130,7 +135,7 @@ body {
    ========================================================================== */
 .formula-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
   gap: 12px;
   padding: 1rem 0;
 }
@@ -144,7 +149,9 @@ body {
   border-radius: 10px;
   padding: 12px;
   min-height: 85px;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 
 .formula-card:hover {
@@ -182,7 +189,8 @@ body {
   border-radius: 6px;
   margin-top: 6px;
   cursor: pointer;
-  word-break: break-all;
+  word-break: normal;
+  overflow-wrap: anywhere;
   line-height: 1.4;
 }
 
@@ -220,7 +228,9 @@ body {
   transition: background 0.2s;
 }
 
-.refresh-button:hover { background-color: var(--accent-hover); }
+.refresh-button:hover {
+  background-color: var(--accent-hover);
+}
 
 /* ==========================================================================
    7. 計時器模組 (Timer)
@@ -256,14 +266,19 @@ body {
 }
 
 /* 計時中狀態切換 */
-.timer-running .timer-display { color: var(--danger-color); }
-.timer-running .timer-button { background-color: var(--danger-color); }
+.timer-running .timer-display {
+  color: var(--danger-color);
+}
+.timer-running .timer-button {
+  background-color: var(--danger-color);
+}
 
 /* ==========================================================================
    8. 右側轉法說明表 (Notation Sidebar)
    ========================================================================== */
 .move-notation-table {
   width: 300px;
+  flex-shrink: 0;
   padding: 1.5rem;
   background-color: var(--sidebar-bg);
   border-left: 1px solid var(--border-color);
@@ -287,8 +302,14 @@ body {
   padding: 8px 5px;
 }
 
-.td-code { font-weight: bold; color: var(--accent-color); }
-.td-note { color: var(--text-secondary); font-size: 0.8rem; }
+.td-code {
+  font-weight: bold;
+  color: var(--accent-color);
+}
+.td-note {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
 
 /* ==========================================================================
    9. 訊息提示標籤 (Toast Notification)
@@ -303,13 +324,19 @@ body {
   padding: 12px 24px;
   border-radius: 30px;
   z-index: 3000;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
   animation: slide-up 0.3s ease;
 }
 
 @keyframes slide-up {
-  from { bottom: 0; opacity: 0; }
-  to { bottom: 30px; opacity: 1; }
+  from {
+    bottom: 0;
+    opacity: 0;
+  }
+  to {
+    bottom: 30px;
+    opacity: 1;
+  }
 }
 
 .copy-toast.fade-out {
@@ -323,7 +350,7 @@ body {
   }
 
   .move-notation-table {
-    width: 100%;          /* 取消固定寬度 */
+    width: 100%; /* 取消固定寬度 */
     border-left: none;
     border-top: 1px solid var(--border-color);
   }
@@ -331,7 +358,7 @@ body {
 
 @media (max-width: 480px) {
   .timer-display {
-    font-size: 3rem;
+    font-size: clamp(1.75rem, 10vw, 3rem);
   }
 }
 
@@ -358,22 +385,119 @@ body {
     width: 100%;
     border-left: none;
     border-top: 1px solid var(--border-color);
-    max-height: 0;           /* 預設隱藏 */
+    max-height: 0; /* 預設隱藏 */
     overflow: hidden;
-    transition: max-height 0.3s ease, padding 0.3s ease;
-    padding: 0 1.5rem;       /* 收合時無上下 padding */
+    transition:
+      max-height 0.3s ease,
+      padding 0.3s ease;
+    padding: 0 1.5rem; /* 收合時無上下 padding */
   }
 
   .move-notation-table.open {
-    max-height: 600px;       /* 展開高度，比內容高就好 */
+    max-height: min(70vh, 600px);
+    overflow-y: auto;
     padding: 1.5rem;
   }
 
   .timer-display {
-    font-size: 3rem;
+    font-size: clamp(1.75rem, 10vw, 3rem);
   }
 
   .main-content {
     padding: 1rem 0.8rem;
+  }
+}
+
+/* Phase 1：保留原設計，只改善操作與窄螢幕問題。 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+.nav-button {
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.card-info {
+  min-width: 0;
+}
+.case-image {
+  flex-shrink: 0;
+}
+.case-algorithm {
+  text-align: left;
+  border: 0;
+}
+.scramble-text {
+  border: 0;
+  background: transparent;
+  width: 100%;
+  padding: 0;
+}
+.refresh-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.image-fallback {
+  width: 65px;
+  height: 65px;
+  margin-right: 15px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+.result-count,
+.empty-state {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+.copy-toast {
+  max-width: calc(100vw - 2rem);
+  width: max-content;
+  overflow-wrap: anywhere;
+}
+.toast-action {
+  margin-left: 0.5rem;
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 0.2rem 0.45rem;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+}
+@media (max-width: 768px) {
+  #dark-mode-toggle {
+    position: static;
+    border-radius: 8px;
+  }
+  .move-notation-table {
+    visibility: hidden;
+  }
+  .move-notation-table.open {
+    visibility: visible;
+  }
+  .timer-container,
+  .scramble-container {
+    padding: 1rem;
+  }
+  .timer-button {
+    max-width: 100%;
+    padding: 12px 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
   }
 }

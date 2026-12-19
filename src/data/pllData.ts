@@ -1,4 +1,6 @@
-export const pllCases = [
+import type { AlgorithmCase } from '../types/cube'
+
+export const pllCases: AlgorithmCase[] = [
     { id: 1, code: 'Aa', image: './images/pll/Aa-Perm.png', algorithm: "x R' D R' U2 R D' R' U2 R2 x'" },
     { id: 2, code: 'Ab', image: './images/pll/Ab-Perm.png', algorithm: "x' R D' R U2 R' D R U2 R2 x" },
     { id: 3, code: 'E', image: './images/pll/E-Perm.png', algorithm: "x' R U' R' D R U R' D' R U R' D R U' R' D' x" },

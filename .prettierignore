@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+package-lock.json
+public/
+# 保留原始公式資料的內容及格式，不由格式工具重排。
+src/data/f2lData.ts
+src/data/ollData.ts
+src/data/pllData.ts
+src/data/notationData.ts

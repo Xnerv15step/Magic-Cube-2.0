@@ -1,118 +1,69 @@
-# 🧩 魔方 CFOP 公式練習網站
-<img width="1920" height="922" alt="魔方CFOP公式練習網站 - Google Chrome 2026_2_20 下午 12_05_25" src="https://github.com/user-attachments/assets/79ae67b4-8e74-467c-b7c1-a3b53f070b39" />
-一個專為魔術方塊愛好者打造的 CFOP 公式查詢與練習工具，提供完整的 F2L、OLL、PLL 公式庫，並內建打亂產生器與計時器功能。
+# 魔方 CFOP 公式練習網站
 
----
+Magic-Cube 是一個免費、無須註冊的 CFOP 公式查詢與魔術方塊練習工具。此分支是 3.0 的第一階段開發版本，尚未正式發布。
 
-## ✨ 功能介紹
+## 功能
 
-### 📚 公式庫
-- **F2L（First Two Layers）**：第一、二層公式總覽
-- **OLL（Orientation of the Last Layer）**：頂層方向公式總覽
-- **PLL（Permutation of the Last Layer）**：頂層排列公式總覽
-- 每張公式卡片包含情境圖示、案例編號與對應演算法
-- **點擊公式即可複製**到剪貼簿
+- F2L（41 組）、OLL（57 組）、PLL（21 組）共 119 組公式及原始情境圖片。
+- 依案例編號（如 F01、OLL-21、T-Perm）或轉動記號片段即時搜尋，區分 R 和 r 並支援等價寬層記號。
+- 點擊公式及打亂文字複製，遇到瀏覽器權限問題顯示失敗提示。
+- 20 步休閒練習打亂（避免同面重複與同軸冗餘），並非正式競賽的均勻隨機狀態打亂。
+- 首頁計時器：按空白鍵或計時按鈕開始／停止，計時中不允許更換打亂，離開前提示確認；完成時間可透過提示複製。
+- 淺色／深色模式、偏好記憶、轉動代號說明、基本手機版相容性。
+- 公式分類頁可透過網址分享及重新整理。
 
-### 🔍 即時搜尋
-- 支援依公式編號（如 `F2L-1`）或公式內容（如 `R U R'`）進行即時過濾
+## 開發與執行
 
-### 🎲 打亂產生器
-- 隨機生成 20 步標準打亂公式
-- 點擊打亂公式可直接複製
-- 支援一鍵重新產生
+需要 Node.js 22.13+ 的 22.x 版本或 Node.js 24+（亦支援 20.19+ 的 20.x 版本）及 npm。
 
-### ⏱️ 計時器
-- 精確計時至百分之一秒（`mm:ss.ms` 格式）
-- 支援鍵盤快捷鍵：**空白鍵（Space）** 開始 / 停止
-- 停止後自動顯示完成時間並可再次複製
-
-### 🌙 深色模式
-- 一鍵切換深色 / 淺色主題
-- 記憶使用者偏好（儲存於 `localStorage`）
-
-### 📖 轉動代號說明欄
-- 右側常駐說明欄，列出 `U R L D F B` 等所有轉動代號與修飾符說明
-
----
-
-## 🗂️ 專案結構
-
-```
-project/
-├── index.html          # 主頁面
-├── style.css           # 樣式表
-├── script.js           # 主程式邏輯
-└── data/
-    ├── f2lData.js      # F2L 公式資料
-    ├── ollData.js      # OLL 公式資料
-    ├── pllData.js      # PLL 公式資料
-    └── notationData.js # 轉動代號說明資料
+```bash
+git clone https://github.com/Xnerv15step/Magic-Cube-2.0.git
+cd Magic-Cube-2.0
+# 若查看開發中的 3.0，切換至該 PR 的開發分支
+npm ci
+npm run dev
 ```
 
----
+Vite 顯示本地網址後，即可用瀏覽器開啟。不需要後端、資料庫伺服器或帳號。
 
-## 🚀 使用方式
-
-此專案為純前端靜態網站，無需安裝任何套件。
-
-1. **Clone 專案**
-   ```bash
-   git clone https://github.com/your-username/cfop-formula-site.git
-   cd cfop-formula-site
-   ```
-
-2. **啟動本地伺服器**
-
-   由於使用 ES Module（`type="module"`），需透過本地伺服器開啟，不能直接點擊 `index.html`。
-
-   推薦使用 VS Code 的 **Live Server** 擴充套件，或執行：
-   ```bash
-   npx serve .
-   ```
-
-3. 在瀏覽器開啟 `http://localhost:3000`（或 Live Server 提供的網址）
-
----
-
-## ⌨️ 快捷鍵
-
-| 快捷鍵 | 功能 |
-|--------|------|
-| `Space` | 在首頁開始 / 停止計時器 |
-
----
-
-## 🛠️ 技術細節
-
-- **純原生 JavaScript**（ES Modules），無框架依賴
-- **DOM 操作**：所有頁面內容均由 JS 動態產生，無需額外模板引擎
-- **Clipboard API**：實現一鍵複製功能
-- **localStorage**：儲存深色模式偏好設定
-
----
-
-## 📝 資料格式說明
-
-各公式資料檔（`f2lData.js`、`ollData.js`、`pllData.js`）匯出一個陣列，每筆資料格式如下：
-
-```js
-{
-  code: "OLL-1",           // 案例編號
-  algorithm: "R U R' ...", // 公式字串
-  image: "images/oll1.png" // 情境圖示路徑
-}
+```bash
+npm run typecheck   # Vue 與 TypeScript 型別檢查
+npm run lint        # 程式碼檢查
+npm run format:check
+npm test            # 單元測試
+npm run build      # 建置正式網站至 dist/
+npm run preview    # 預覽正式建置
+npx playwright install chromium
+npm run test:e2e    # Chromium 瀏覽器測試
 ```
 
-`notationData.js` 匯出 `moves`（轉動代號列表）與 `explanations`（修飾符說明）兩個陣列。
+## 架構
 
----
+```text
+public/images/      原始 F2L、OLL、PLL 情境圖
+src/
+  assets/styles/    基本樣式、主題與響應式處理
+  components/       公式卡片、轉動代號等共用元件
+  views/            首頁與公式庫
+  composables/      Vue 互動及生命週期
+  services/         計時、打亂與搜尋核心邏輯
+  data/             原始公式資料
+  types/            共用 TypeScript 型別
+  utils/            剪貼簿與設定儲存
+  router/           Hash 路由
+tests/              單元測試與瀏覽器測試
+.github/workflows/  CI 與手動 Pages 發布
+```
 
-## 🤝 貢獻方式
+- [開發規範](AGENTS.md)
+- [技術架構](docs/ARCHITECTURE.md)
+- [開發路線圖](ROADMAP.md)
+- [更新紀錄](CHANGELOG.md)
 
-歡迎提交 Issue 回報問題，或透過 Pull Request 新增公式、修正錯誤或改善介面。
+## 部署
 
----
+目前正式版本維持不動。開發分支測試完成、合併後，若要使用 GitHub Actions 靜態發布，需先確認 GitHub Pages 的來源設定為 GitHub Actions，再於 main 手動執行 Deploy GitHub Pages workflow。不可將未建置的 Vue 原始碼直接當成正式網站部署。
 
-## 📄 授權
+## 授權與素材
 
-MIT License
+原版 README 標示 MIT License，但尚未有正式 LICENSE 檔；待作者確認後補齊。原始公式與圖片內容維持原樣，第三方素材來源及再散布權利待作者補充，並非由本次遷移重新授權。

@@ -1,0 +1,12 @@
+# Magic-Cube 開發規範
+
+- 目前採 Vue 3 Composition API、TypeScript strict、Vite；保持依賴精簡，不為尚未實作的功能預先安裝套件。
+- 功能與核心邏輯優先，全站外觀、品牌與 Design System 放到最後。只提前修正影響操作的 UI 問題。
+- 原始 F2L、OLL、PLL 共 119 組公式與對應圖片由專案作者提供。不得擅自修改公式、替換圖片或重新驗證解法；可檢查資料讀取、識別碼、檔案路徑及技術相容性。
+- 程式、檔案及型別命名使用英文；重要業務邏輯、設計理由、限制、特殊情況及開發文件採繁體中文。不逐行翻譯程式碼，不堆疊無意義註解。
+- 純邏輯放在 services/utils，Vue 元件負責渲染與互動。跨頁狀態有實際需求時才評估 Pinia。
+- 非營利、本地優先，不要求帳號或後端；設定用 localStorage，日後大量紀錄使用 IndexedDB（評估 Dexie），提供資料備份、匯入與版本遷移。
+- 3D 轉動動畫是後續核心構想，不在 Phase 1 導入。保留原始靜態圖片；評估 cubing.js/Three.js，公式動畫須按需載入，避免每張卡片建立 WebGL。
+- 將新依賴的用途、版本及風險寫入文件，提交 lockfile；測試等工具不進入正式瀏覽器程式。
+- 修改後執行 npm run lint、npm run format:check、npm test、npm run build 及適用的 E2E 測試。失敗須修復或清楚記錄，不得宣稱未跑過的測試已通過。
+- 使用獨立分支及 PR，不直接修改 main 或變更 GitHub Pages 設定。正式發布前確認 Pages 設定及路徑。
