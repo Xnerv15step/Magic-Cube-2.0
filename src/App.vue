@@ -1,0 +1,68 @@
+<script setup lang="ts">
+import { onMounted, ref, watch } from 'vue'
+import { RouterLink, RouterView } from 'vue-router'
+import { provideToast } from './composables/useToast'
+import { readSetting, writeSetting } from './utils/storage'
+import NotationPanel from './components/NotationPanel.vue'
+
+const { toast, copy, dismiss } = provideToast()
+const dark = ref(readSetting('theme') === 'dark')
+const notationOpen = ref(false)
+const links = [
+  { to: '/', text: '首頁' },
+  { to: '/f2l', text: 'F2L 公式庫' },
+  { to: '/oll', text: 'OLL 公式庫' },
+  { to: '/pll', text: 'PLL 公式庫' },
+]
+function applyTheme() {
+  document.body.classList.toggle('dark-mode', dark.value)
+}
+onMounted(applyTheme)
+watch(dark, (isDark) => {
+  applyTheme()
+  writeSetting('theme', isDark ? 'dark' : 'light')
+})
+</script>
+<template>
+  <div class="app-container">
+    <main class="main-content">
+      <h1>CFOP 公式庫</h1>
+      <nav class="navbar" aria-label="功能導覽">
+        <RouterLink
+          v-for="link in links"
+          :key="link.to"
+          :to="link.to"
+          class="nav-button"
+          exact-active-class="active"
+          >{{ link.text }}</RouterLink
+        >
+        <button id="dark-mode-toggle" type="button" :aria-pressed="dark" @click="dark = !dark">
+          切換{{ dark ? '淺色' : '深色' }}模式
+        </button>
+        <button
+          id="notation-toggle"
+          type="button"
+          :aria-expanded="notationOpen"
+          aria-controls="notation-panel"
+          @click="notationOpen = !notationOpen"
+        >
+          {{ notationOpen ? '收合說明' : '轉法說明' }}
+        </button>
+      </nav>
+      <section id="content-display" class="content"><RouterView /></section>
+    </main>
+    <NotationPanel :open="notationOpen" />
+    <div v-if="toast" class="copy-toast" role="status">
+      <span>{{ toast.message }}</span>
+      <button
+        v-if="toast.copyValue"
+        type="button"
+        class="toast-action"
+        @click="copy(toast.copyValue, '再次複製成功！')"
+      >
+        複製
+      </button>
+      <button type="button" class="toast-action" aria-label="關閉提示" @click="dismiss">×</button>
+    </div>
+  </div>
+</template>
