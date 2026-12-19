@@ -1,4 +1,6 @@
-export const ollCases = [
+import type { AlgorithmCase } from '../types/cube'
+
+export const ollCases: AlgorithmCase[] = [
     { id: 1, code: 'O01', image: './images/oll/O01.png', algorithm: "R U2 R2 F R F' U2 R' F R F'" },
     { id: 2, code: 'O02', image: './images/oll/O02.png', algorithm: "F R U R' U' S R U R' U' Fw'" },
     { id: 3, code: 'O03', image: './images/oll/O03.png', algorithm: "Fw R U R' U' Fw' U' F R U R' U' F'" },

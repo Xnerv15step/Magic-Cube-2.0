@@ -1,0 +1,263 @@
+.app-container {
+  min-height: 100vh;
+}
+.app-header {
+  background: var(--surface);
+  border-bottom: 2px solid var(--border-strong);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.25rem);
+  max-width: var(--page-width);
+  min-height: 70px;
+  padding: 0 2rem;
+  margin-inline: auto;
+}
+.brand {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.brand:hover {
+  text-decoration: none;
+}
+.brand-name {
+  font-size: 1.2rem;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+/* 九宮格識別以 CSS 呈現，不需要載入圖檔或圖示套件。 */
+.brand-mark {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 2px;
+  width: 32px;
+  height: 32px;
+  transform: rotate(-7deg);
+}
+.brand-mark i {
+  border-radius: 1px;
+  background: var(--cube-blue);
+}
+.brand-mark i:nth-child(1),
+.brand-mark i:nth-child(4) {
+  background: var(--cube-yellow);
+}
+.brand-mark i:nth-child(3),
+.brand-mark i:nth-child(6) {
+  background: var(--cube-red);
+}
+.brand-mark i:nth-child(5) {
+  background: #f4f6fa;
+  outline: 1px solid #8290a5;
+}
+.brand-mark i:last-child {
+  background: #344155;
+}
+.navbar {
+  display: flex;
+  justify-content: center;
+  align-self: stretch;
+  flex: 1;
+  min-width: 0;
+}
+.nav-button {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem clamp(0.55rem, 1.3vw, 1.2rem);
+  border-top: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--text-secondary);
+}
+.nav-icon {
+  display: none;
+}
+.nav-button.active {
+  border-bottom-color: var(--accent-color);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.nav-button:hover {
+  background: var(--surface-raised);
+  text-decoration: none;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: var(--space-2);
+}
+.icon-button {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0.4rem 0.7rem;
+  font-size: 1rem;
+}
+.theme-button {
+  width: 40px;
+  font-size: 1.3rem;
+  line-height: 1;
+  padding: 0;
+}
+.header-action-label {
+  font-size: 0.82rem;
+}
+.mobile-label {
+  display: none;
+}
+.main-content {
+  max-width: var(--page-width);
+  padding: clamp(1rem, 2.5vw, 2rem);
+  margin-inline: auto;
+  min-width: 0;
+}
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-5);
+}
+.page-heading > div {
+  min-width: 0;
+}
+.page-heading p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-top: 0.3rem;
+  overflow-wrap: anywhere;
+}
+.heading-actions,
+.practice-controls,
+.section-heading,
+.field-inline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.heading-actions,
+.practice-controls {
+  min-width: 0;
+}
+.heading-actions select {
+  max-width: min(230px, 100%);
+}
+.field-inline {
+  gap: 0.4rem;
+}
+.field-inline label,
+.practice-controls > label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+.field-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+.section-heading {
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+  gap: var(--space-2);
+}
+.section-heading a,
+.section-heading .muted {
+  font-size: 0.85rem;
+}
+@media (max-width: 1000px) {
+  .header-inner {
+    gap: 0.75rem;
+    padding-inline: 1rem;
+  }
+  .header-action-label {
+    display: none;
+  }
+  .mobile-label {
+    display: inline;
+  }
+  .icon-button {
+    padding: 0.45rem 0.65rem;
+  }
+}
+@media (max-width: 700px) {
+  .header-inner {
+    justify-content: space-between;
+    min-height: 62px;
+  }
+  .brand-name {
+    font-size: 1.08rem;
+  }
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+  }
+  .navbar {
+    position: fixed;
+    z-index: 20;
+    inset: auto 0 0;
+    min-height: var(--mobile-nav-height);
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--surface);
+    border-top: 1px solid var(--border-strong);
+  }
+  .nav-button {
+    flex-direction: column;
+    gap: 0.25rem;
+    min-height: calc(var(--mobile-nav-height) - 1px);
+    padding: 0.35rem 0.1rem 0.45rem;
+    border-bottom-width: 0;
+    border-top-width: 3px;
+    font-size: clamp(0.75rem, 3.2vw, 0.85rem);
+    line-height: 1.3;
+  }
+  .nav-icon {
+    display: block;
+  }
+  .nav-button.active {
+    border-top-color: var(--accent-color);
+  }
+  .main-content {
+    padding: 1rem 0.8rem calc(var(--mobile-nav-height) + 22px + env(safe-area-inset-bottom, 0px));
+  }
+  .page-heading {
+    align-items: flex-start;
+    margin-bottom: 1rem;
+  }
+  .heading-actions {
+    width: 100%;
+  }
+  .heading-actions .field-inline {
+    flex: 1 1 150px;
+  }
+  .heading-actions select {
+    width: 100%;
+    max-width: 100%;
+  }
+  .heading-actions button {
+    min-height: 44px;
+  }
+  button,
+  .small-button,
+  .refresh-button,
+  select {
+    min-height: 44px;
+  }
+}

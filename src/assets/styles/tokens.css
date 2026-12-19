@@ -1,0 +1,90 @@
+/* Phase 7：統一設計 token，淺色為預設；深色只覆寫語意色，不另維護一套頁面。 */
+:root {
+  color-scheme: light;
+  --bg-color: #f3f5f9;
+  --surface: #ffffff;
+  --surface-raised: #f8f9fc;
+  --surface-muted: #edf0f5;
+  --text-primary: #18212e;
+  --text-secondary: #566273;
+  --border-color: #d5dce7;
+  --border-strong: #243246;
+  --accent-color: #2855d5;
+  --accent-hover: #2148b8;
+  --accent-text: #214dbd;
+  --accent-soft: #e8eeff;
+  --accent-border: #b8c8f5;
+  --focus-ring: #2855d5;
+  --success-color: #176b4b;
+  --success-soft: #e6f4ed;
+  --warning-color: #865b0a;
+  --warning-soft: #fff3d3;
+  --danger-color: #b6292e;
+  --danger-soft: #ffecec;
+  --chart-line: #355ed9;
+  --chart-grid: #dfe5ee;
+  --cube-blue: #285be0;
+  --cube-yellow: #efd04c;
+  --cube-red: #c84038;
+  --cube-neutral: #566273;
+  --cube-blue-ink: #fff;
+  --cube-yellow-ink: #252a30;
+  --cube-red-ink: #fff;
+  --image-bg: #f4f6f9;
+  --image-ink: #243246;
+  --mono: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --page-width: 1560px;
+  --mobile-nav-height: 64px;
+}
+body.dark-mode {
+  color-scheme: dark;
+  --bg-color: #13171d;
+  --surface: #1b2028;
+  --surface-raised: #222833;
+  --surface-muted: #293140;
+  --text-primary: #f1f4f9;
+  --text-secondary: #b0bbca;
+  --border-color: #3a4453;
+  --border-strong: #69778c;
+  --accent-color: #4059c8;
+  --accent-hover: #4f69d7;
+  --accent-text: #adbdff;
+  --accent-soft: #29365c;
+  --accent-border: #576eb4;
+  --focus-ring: #a9baff;
+  --success-color: #86d4b1;
+  --success-soft: #20392f;
+  --warning-color: #f4d37f;
+  --warning-soft: #3c321e;
+  --danger-color: #ff9a99;
+  --danger-soft: #40272c;
+  --chart-line: #9cafef;
+  --chart-grid: #384352;
+  --image-bg: #f4f6f9;
+}
+.category-cross {
+  --category-color: var(--cube-neutral);
+  --category-ink: white;
+}
+.category-f2l {
+  --category-color: var(--cube-blue);
+  --category-ink: var(--cube-blue-ink);
+}
+.category-oll {
+  --category-color: var(--cube-yellow);
+  --category-ink: var(--cube-yellow-ink);
+}
+.category-pll {
+  --category-color: var(--cube-red);
+  --category-ink: var(--cube-red-ink);
+}
