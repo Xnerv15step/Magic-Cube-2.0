@@ -706,3 +706,53 @@ body.dark-mode .favorite-button[aria-pressed='true'] {
   white-space: nowrap;
   display: inline-block;
 }
+
+/* Phase 5：共用原本情境圖，訓練頁使用較大圖片，不加入 3D 引擎。 */
+.case-training {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+  font-size: 0.875rem;
+}
+.case-progress {
+  color: var(--text-secondary);
+}
+.case-training a {
+  color: var(--accent-color);
+}
+.training-question {
+  text-align: center;
+}
+.training-image {
+  display: flex;
+  justify-content: center;
+  margin: 1rem auto;
+}
+.training-image img,
+.training-image .image-fallback {
+  width: min(200px, 100%);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin: 0;
+}
+.training-answer {
+  margin-top: 1rem;
+}
+.training-answer .case-algorithm {
+  max-width: 100%;
+  font-size: 1rem;
+  line-height: 1.7;
+  margin: 0.5rem auto;
+}
+.training-ratings button {
+  min-width: 5.5rem;
+}
+.training-saved {
+  color: var(--text-primary);
+  margin: 1rem 0 0;
+  overflow-wrap: anywhere;
+}

@@ -38,7 +38,7 @@ test('可選觀察模式、+2/DNF 判定、判定修正及重新整理', async (
     page.getByRole('button', { name: '匯出 JSON' }).click(),
   ])
   const backup = JSON.parse(await readFile(await download.path(), 'utf8'))
-  expect(backup.version).toBe(2)
+  expect(backup.version).toBe(3)
   expect(backup.solves).toHaveLength(2)
   expect(backup.solves.map((item: { penalty: string }) => item.penalty).sort()).toEqual([
     'none',

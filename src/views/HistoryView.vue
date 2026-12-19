@@ -78,7 +78,8 @@ async function upload(event: Event) {
     const counts = await practice.importBackup(await file.text())
     if (counts)
       show(
-        `匯入完成：${counts.sessions} 場次、${counts.solves} 筆成績、${counts.favorites} 個收藏。`,
+        `匯入完成：${counts.sessions} 場次、${counts.solves} 筆成績、${counts.favorites} 個收藏。` +
+          (counts.learning ? ` 已新增 ${counts.learning} 筆學習進度。` : ''),
       )
   } catch (error) {
     show(error instanceof Error ? error.message : '匯入失敗')
@@ -90,7 +91,9 @@ async function upload(event: Event) {
 </script>
 <template>
   <h2 class="page-title">練習紀錄</h2>
-  <p class="local-note">成績及收藏只儲存在目前瀏覽器。更換裝置或清除網站資料前，請先匯出備份。</p>
+  <p class="local-note">
+    成績、收藏及學習進度只儲存在目前瀏覽器。更換裝置或清除網站資料前，請先匯出備份。
+  </p>
   <section class="practice-section" aria-labelledby="session-heading">
     <h3 id="session-heading">練習場次</h3>
     <div class="practice-controls">
@@ -240,7 +243,8 @@ async function upload(event: Event) {
   <section class="practice-section" aria-labelledby="backup-heading">
     <h3 id="backup-heading">資料備份</h3>
     <p class="local-note">
-      JSON 包含所有場次、成績與收藏。匯入以合併方式還原，保留本機相同 ID 的資料；不包含主題設定。
+      JSON 包含所有場次、成績、收藏與學習進度。匯入以合併方式還原，保留本機相同 ID
+      的資料；不包含本地偏好設定。
     </p>
     <div class="practice-controls">
       <button

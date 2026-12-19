@@ -8,8 +8,8 @@
 | Phase 2 | IndexedDB、場次、成績、PB、Ao5/Ao12、收藏、JSON 備份            | 完成   |
 | Phase 3 | 公式記號數篩選、計時器 Inspection、+2 / DNF、練習打亂、統計擴充 | 完成   |
 | Phase 4 | 互動 3D 公式動畫原型（未來選擇性擴充）                          | 延後   |
-| Phase 5 | 公式訓練、指定情境、隱藏答案、熟練度、間隔複習                  | 下一步 |
-| Phase 6 | 轉動代號及 CFOP 教學擴充、離線使用、效能評估                    | 待開始 |
+| Phase 5 | 公式訓練、指定情境、隱藏答案、熟練度、間隔複習                  | 完成   |
+| Phase 6 | 轉動代號及 CFOP 教學擴充、離線使用、效能評估                    | 下一步 |
 | Phase 7 | 全面 UI/UX、RWD、主題與品牌設計；評估 Tailwind CSS / shadcn-vue | 待開始 |
 | Phase 8 | 整合測試、文件與正式發布                                        | 待開始 |
 

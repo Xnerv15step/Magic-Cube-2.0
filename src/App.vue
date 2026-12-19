@@ -15,6 +15,7 @@ const links = [
   { to: '/f2l', text: 'F2L 公式庫' },
   { to: '/oll', text: 'OLL 公式庫' },
   { to: '/pll', text: 'PLL 公式庫' },
+  { to: '/training', text: '公式訓練' },
   { to: '/history', text: '練習紀錄' },
 ]
 function applyTheme() {

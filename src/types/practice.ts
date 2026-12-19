@@ -32,15 +32,30 @@ export interface Favorite {
   createdAt: number
 }
 
+export type ReviewRating = 'again' | 'hard' | 'good'
+
+/** 一個案例的最新自評及累計進度；與收藏及計時紀錄獨立。 */
+export interface LearningProgress {
+  key: string
+  category: CaseCategory
+  caseId: number
+  reviewCount: number
+  streak: number
+  lastRating: ReviewRating
+  lastReviewedAt: number
+  dueAt: number
+}
+
 export interface PracticeData {
   sessions: PracticeSession[]
   solves: Solve[]
   favorites: Favorite[]
+  learning: LearningProgress[]
 }
 
 export interface PracticeBackup extends PracticeData {
   format: 'magic-cube-practice'
-  version: 2
+  version: 3
   exportedAt: number
 }
 
