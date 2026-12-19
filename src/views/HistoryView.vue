@@ -1,0 +1,221 @@
+<script setup lang="ts">
+import { computed, ref, watch } from 'vue'
+import { usePractice } from '../composables/usePractice'
+import { useToast } from '../composables/useToast'
+import { formatTime } from '../services/timer'
+import { practiceStatistics } from '../services/statistics'
+import { MAX_BACKUP_BYTES } from '../services/backup'
+
+const practice = usePractice()
+const { data, activeSession, ready, busy, pending } = practice
+const { show, copy } = useToast()
+const name = ref('')
+const rename = ref('')
+const visibleCount = ref(20)
+const importing = ref(false)
+const sortedSessions = computed(() =>
+  [...data.value.sessions].sort((a, b) => a.createdAt - b.createdAt),
+)
+const solves = computed(() =>
+  data.value.solves
+    .filter((item) => item.sessionId === activeSession.value.id)
+    .sort((a, b) => b.createdAt - a.createdAt || b.id.localeCompare(a.id)),
+)
+const stats = computed(() => practiceStatistics(solves.value))
+const format = (value: number | null) => (value === null ? '—' : formatTime(value))
+const dateFormat = new Intl.DateTimeFormat('zh-TW', { dateStyle: 'short', timeStyle: 'short' })
+watch(
+  () => activeSession.value.id,
+  () => {
+    visibleCount.value = 20
+    rename.value = ''
+  },
+)
+async function addSession() {
+  if (await practice.addSession(name.value)) {
+    name.value = ''
+    show('已新增練習場次')
+  }
+}
+async function renameSession() {
+  if (await practice.renameSession(activeSession.value.id, rename.value)) {
+    rename.value = ''
+    show('場次名稱已更新')
+  }
+}
+async function remove(id: string) {
+  if (window.confirm('確定刪除這筆紀錄？')) {
+    if (await practice.removeSolve(id)) show('已刪除計時紀錄')
+  }
+}
+async function download() {
+  const backup = await practice.exportBackup()
+  if (!backup) return
+  const file = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' })
+  const url = URL.createObjectURL(file)
+  const anchor = document.createElement('a')
+  anchor.href = url
+  anchor.download = 'magic-cube-backup-' + new Date().toISOString().slice(0, 10) + '.json'
+  anchor.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+  show('已匯出本地備份')
+}
+async function upload(event: Event) {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  if (!file) return
+  importing.value = true
+  try {
+    if (file.size > MAX_BACKUP_BYTES) throw new Error('備份檔過大（上限 20 MB）。')
+    const counts = await practice.importBackup(await file.text())
+    if (counts)
+      show(
+        `匯入完成：${counts.sessions} 場次、${counts.solves} 筆成績、${counts.favorites} 個收藏。`,
+      )
+  } catch (error) {
+    show(error instanceof Error ? error.message : '匯入失敗')
+  } finally {
+    input.value = ''
+    importing.value = false
+  }
+}
+</script>
+<template>
+  <h2 class="page-title">練習紀錄</h2>
+  <p class="local-note">成績及收藏只儲存在目前瀏覽器。更換裝置或清除網站資料前，請先匯出備份。</p>
+  <section class="practice-section" aria-labelledby="session-heading">
+    <h3 id="session-heading">練習場次</h3>
+    <div class="practice-controls">
+      <label for="history-session">目前場次</label>
+      <select
+        id="history-session"
+        :value="activeSession.id"
+        :disabled="!ready || busy"
+        @change="practice.selectSession(($event.target as HTMLSelectElement).value)"
+      >
+        <option v-for="session in sortedSessions" :key="session.id" :value="session.id">
+          {{ session.name }}
+        </option>
+      </select>
+      <RouterLink to="/">前往計時器</RouterLink>
+    </div>
+    <div class="session-forms">
+      <form class="practice-controls" @submit.prevent="addSession">
+        <label for="new-session">新增場次</label>
+        <input
+          id="new-session"
+          v-model="name"
+          maxlength="60"
+          placeholder="例如：每日練習"
+          required
+          :disabled="!ready || busy"
+        />
+        <button class="small-button" type="submit" :disabled="!ready || busy || !name.trim()">
+          新增
+        </button>
+      </form>
+      <form class="practice-controls" @submit.prevent="renameSession">
+        <label for="rename-session">重新命名</label>
+        <input
+          id="rename-session"
+          v-model="rename"
+          maxlength="60"
+          :placeholder="activeSession.name"
+          required
+          :disabled="!ready || busy"
+        />
+        <button class="small-button" type="submit" :disabled="!ready || busy || !rename.trim()">
+          儲存名稱
+        </button>
+      </form>
+    </div>
+  </section>
+  <section class="practice-section" aria-labelledby="stats-heading">
+    <h3 id="stats-heading">本場次統計</h3>
+    <dl class="practice-stats">
+      <div>
+        <dt>紀錄數</dt>
+        <dd>{{ stats.count }}</dd>
+      </div>
+      <div>
+        <dt>最佳成績 (PB)</dt>
+        <dd>{{ format(stats.best) }}</dd>
+      </div>
+      <div>
+        <dt>近期 Ao5</dt>
+        <dd>{{ format(stats.ao5) }}</dd>
+      </div>
+      <div>
+        <dt>近期 Ao12</dt>
+        <dd>{{ format(stats.ao12) }}</dd>
+      </div>
+    </dl>
+    <p class="local-note">
+      Ao5 / Ao12：最近 5 / 12 筆成績去掉一個最快與最慢值再取平均，不足筆數則不計算。
+    </p>
+  </section>
+  <section class="practice-section" aria-labelledby="records-heading">
+    <h3 id="records-heading">歷史成績</h3>
+    <p v-if="!ready" class="empty-state">等待本地資料庫。</p>
+    <p v-else-if="!solves.length" class="empty-state">目前場次尚無計時紀錄。</p>
+    <div v-else class="history-list">
+      <article v-for="solve in solves.slice(0, visibleCount)" :key="solve.id" class="history-row">
+        <div class="history-time">
+          <strong>{{ formatTime(solve.durationMs) }}</strong><time
+            :datetime="new Date(solve.createdAt).toISOString()"
+            >{{ dateFormat.format(solve.createdAt) }}</time
+          >
+        </div>
+        <button
+          type="button"
+          class="history-scramble"
+          title="複製打亂公式"
+          @click="copy(solve.scramble, '打亂公式已複製！')"
+        >
+          {{ solve.scramble }}
+        </button>
+        <button
+          class="small-button danger-button"
+          type="button"
+          :disabled="busy"
+          :aria-label="'刪除 ' + formatTime(solve.durationMs) + ' 紀錄'"
+          @click="remove(solve.id)"
+        >
+          刪除
+        </button>
+      </article>
+      <button
+        v-if="visibleCount < solves.length"
+        class="small-button"
+        type="button"
+        @click="visibleCount += 20"
+      >
+        載入更多（{{ Math.min(visibleCount, solves.length) }} / {{ solves.length }}）
+      </button>
+    </div>
+  </section>
+  <section class="practice-section" aria-labelledby="backup-heading">
+    <h3 id="backup-heading">資料備份</h3>
+    <p class="local-note">
+      JSON 包含所有場次、成績與收藏。匯入以合併方式還原，保留本機相同 ID 的資料；不包含主題設定。
+    </p>
+    <div class="practice-controls">
+      <button
+        type="button"
+        class="small-button"
+        :disabled="!ready || busy || pending.length > 0"
+        @click="download"
+      >
+        匯出 JSON
+      </button>
+      <label for="backup-file">匯入 JSON</label>
+      <input
+        id="backup-file"
+        type="file"
+        accept=".json,application/json"
+        :disabled="!ready || busy || importing"
+        @change="upload"
+      />
+    </div>
+  </section>
+</template>

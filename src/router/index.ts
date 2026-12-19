@@ -11,6 +11,7 @@ export const router = createRouter({
     { path: '/f2l', component: AlgorithmsView, props: { category: 'F2L' } },
     { path: '/oll', component: AlgorithmsView, props: { category: 'OLL' } },
     { path: '/pll', component: AlgorithmsView, props: { category: 'PLL' } },
+    { path: '/history', component: () => import('../views/HistoryView.vue') },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
 })

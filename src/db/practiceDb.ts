@@ -1,0 +1,143 @@
+import {
+  DEFAULT_SESSION,
+  type Favorite,
+  type PracticeData,
+  type PracticeSession,
+  type Solve,
+} from '../types/practice'
+
+const DB_NAME = 'magic-cube-practice'
+const DB_VERSION = 1
+const STORES = ['sessions', 'solves', 'favorites'] as const
+type StoreName = (typeof STORES)[number]
+let connection: Promise<IDBDatabase> | undefined
+
+function request<T>(operation: IDBRequest<T>): Promise<T> {
+  return new Promise((resolve, reject) => {
+    operation.onsuccess = () => resolve(operation.result)
+    operation.onerror = () => reject(operation.error ?? new Error('資料庫操作失敗'))
+  })
+}
+
+function open(): Promise<IDBDatabase> {
+  if (connection) return connection
+  connection = new Promise<IDBDatabase>((resolve, reject) => {
+    const opening = indexedDB.open(DB_NAME, DB_VERSION)
+    let blocked = false
+    opening.onupgradeneeded = (event) => {
+      const db = opening.result
+      // 版本遷移只能在 upgrade transaction 內進行；未來只新增遷移，不清空使用者資料。
+      if (event.oldVersion < 1) {
+        db.createObjectStore('sessions', { keyPath: 'id' }).add(DEFAULT_SESSION)
+        const solves = db.createObjectStore('solves', { keyPath: 'id' })
+        solves.createIndex('sessionId', 'sessionId')
+        solves.createIndex('createdAt', 'createdAt')
+        db.createObjectStore('favorites', { keyPath: 'key' })
+      }
+    }
+    opening.onblocked = () => {
+      blocked = true
+      reject(new Error('資料庫被其他分頁占用，請關閉舊分頁再試。'))
+    }
+    opening.onerror = () => reject(opening.error)
+    opening.onsuccess = () => {
+      const db = opening.result
+      if (blocked) {
+        db.close()
+        return
+      }
+      db.onversionchange = () => {
+        db.close()
+        connection = undefined
+      }
+      db.onclose = () => {
+        connection = undefined
+      }
+      resolve(db)
+    }
+  }).catch((error: unknown) => {
+    connection = undefined
+    throw error
+  })
+  return connection
+}
+
+async function transaction<T>(
+  stores: StoreName[],
+  mode: IDBTransactionMode,
+  action: (tx: IDBTransaction) => Promise<T>,
+): Promise<T> {
+  const db = await open()
+  const tx = db.transaction(stores, mode)
+  const completed = new Promise<void>((resolve, reject) => {
+    tx.oncomplete = () => resolve()
+    tx.onabort = () => reject(tx.error ?? new Error('資料庫交易已取消'))
+    tx.onerror = () => reject(tx.error ?? new Error('資料庫交易失敗'))
+  })
+  // 必須等 transaction 完成才表示已持久化；單一 request 成功不代表整筆交易成功。
+  try {
+    const [result] = await Promise.all([action(tx), completed])
+    return result
+  } catch (error) {
+    try {
+      tx.abort()
+    } catch {
+      /* 交易可能已結束 */
+    }
+    throw error
+  }
+}
+
+export function readPracticeData(): Promise<PracticeData> {
+  return transaction([...STORES], 'readonly', async (tx) => {
+    const [sessions, solves, favorites] = await Promise.all([
+      request<PracticeSession[]>(tx.objectStore('sessions').getAll()),
+      request<Solve[]>(tx.objectStore('solves').getAll()),
+      request<Favorite[]>(tx.objectStore('favorites').getAll()),
+    ])
+    return { sessions, solves, favorites }
+  })
+}
+
+export function saveSession(session: PracticeSession): Promise<unknown> {
+  return transaction(['sessions'], 'readwrite', (tx) =>
+    request(tx.objectStore('sessions').put(session)),
+  )
+}
+
+export function saveSolve(solve: Solve): Promise<unknown> {
+  // 與 session 限制在同一交易，避免產生孤立紀錄。固定 ID 讓重試不會重複儲存。
+  return transaction(['sessions', 'solves'], 'readwrite', async (tx) => {
+    if (!(await request(tx.objectStore('sessions').get(solve.sessionId))))
+      throw new Error('練習場次不存在')
+    return request(tx.objectStore('solves').put(solve))
+  })
+}
+
+export function deleteSolve(id: string): Promise<unknown> {
+  return transaction(['solves'], 'readwrite', (tx) => request(tx.objectStore('solves').delete(id)))
+}
+
+export function saveFavorite(favorite: Favorite, selected: boolean): Promise<unknown> {
+  return transaction(['favorites'], 'readwrite', (tx) => {
+    const store = tx.objectStore('favorites')
+    return selected ? request(store.put(favorite)) : request(store.delete(favorite.key))
+  })
+}
+
+/** 合併而不覆蓋本機相同 ID；所有新增在單一交易，錯誤時整批回滾。 */
+export function mergePracticeData(
+  data: PracticeData,
+): Promise<{ sessions: number; solves: number; favorites: number }> {
+  return transaction([...STORES], 'readwrite', async (tx) => {
+    const counts = { sessions: 0, solves: 0, favorites: 0 }
+    for (const name of STORES) {
+      const store = tx.objectStore(name)
+      const keys = new Set(await request(store.getAllKeys()))
+      const additions = data[name].filter((item) => !keys.has('key' in item ? item.key : item.id))
+      await Promise.all(additions.map((item) => request(store.add(item))))
+      counts[name] = additions.length
+    }
+    return counts
+  })
+}

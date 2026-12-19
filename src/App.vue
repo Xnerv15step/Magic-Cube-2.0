@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue'
 import { RouterLink, RouterView } from 'vue-router'
+import { providePractice } from './composables/usePractice'
 import { provideToast } from './composables/useToast'
 import { readSetting, writeSetting } from './utils/storage'
 import NotationPanel from './components/NotationPanel.vue'
 
 const { toast, copy, dismiss } = provideToast()
+const { error, pending, busy, retryPending } = providePractice()
 const dark = ref(readSetting('theme') === 'dark')
 const notationOpen = ref(false)
 const links = [
@@ -13,6 +15,7 @@ const links = [
   { to: '/f2l', text: 'F2L 公式庫' },
   { to: '/oll', text: 'OLL 公式庫' },
   { to: '/pll', text: 'PLL 公式庫' },
+  { to: '/history', text: '練習紀錄' },
 ]
 function applyTheme() {
   document.body.classList.toggle('dark-mode', dark.value)
@@ -49,6 +52,13 @@ watch(dark, (isDark) => {
           {{ notationOpen ? '收合說明' : '轉法說明' }}
         </button>
       </nav>
+      <div v-if="error || pending.length" class="storage-warning" role="alert">
+        <span v-if="error">{{ error }}</span>
+        <span v-if="pending.length"> {{ pending.length }} 筆成績尚未儲存，請勿關閉頁面。</span>
+        <button class="small-button" type="button" :disabled="busy" @click="retryPending">
+          重試儲存
+        </button>
+      </div>
       <section id="content-display" class="content"><RouterView /></section>
     </main>
     <NotationPanel :open="notationOpen" />

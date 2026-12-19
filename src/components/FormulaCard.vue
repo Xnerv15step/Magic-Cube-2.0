@@ -1,10 +1,14 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
-import type { AlgorithmCase } from '../types/cube'
+import { computed, ref, watch } from 'vue'
+import type { AlgorithmCase, CaseCategory } from '../types/cube'
+import { usePractice } from '../composables/usePractice'
+import { favoriteKey } from '../types/practice'
 import { useToast } from '../composables/useToast'
 
-const props = defineProps<{ item: AlgorithmCase }>()
+const props = defineProps<{ item: AlgorithmCase; category: CaseCategory }>()
 const { copy } = useToast()
+const { favoriteKeys, ready, busy, toggleFavorite } = usePractice()
+const favorited = computed(() => favoriteKeys.value.has(favoriteKey(props.category, props.item.id)))
 const imageFailed = ref(false)
 watch(
   () => props.item.image,
@@ -33,7 +37,19 @@ const imageUrl = (path: string) => import.meta.env.BASE_URL + path.replace(/^\.\
       >
     </div>
     <div class="card-info">
-      <div class="case-code">{{ item.code }}</div>
+      <div class="case-heading">
+        <div class="case-code">{{ item.code }}</div>
+        <button
+          class="favorite-button"
+          type="button"
+          :aria-label="(favorited ? '取消收藏 ' : '收藏 ') + item.code"
+          :aria-pressed="favorited"
+          :disabled="!ready || busy"
+          @click="toggleFavorite(category, item.id)"
+        >
+          {{ favorited ? '★' : '☆' }}
+        </button>
+      </div>
       <button
         class="case-algorithm"
         type="button"
