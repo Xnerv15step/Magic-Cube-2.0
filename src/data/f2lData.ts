@@ -1,4 +1,6 @@
-export const f2lCases = [
+import type { AlgorithmCase } from '../types/cube'
+
+export const f2lCases: AlgorithmCase[] = [
   { id: 1, code: 'F01', image: './images/f2l/F01.png', algorithm: "U R U' R'" },
   { id: 2, code: 'F02', image: './images/f2l/F02.png', algorithm: "y U' L' U L" },
   { id: 3, code: 'F03', image: './images/f2l/F03.png', algorithm: "y L' U' L" },
