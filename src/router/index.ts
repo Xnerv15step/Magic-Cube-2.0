@@ -12,6 +12,7 @@ export const router = createRouter({
     { path: '/oll', component: AlgorithmsView, props: { category: 'OLL' } },
     { path: '/pll', component: AlgorithmsView, props: { category: 'PLL' } },
     { path: '/training', component: () => import('../views/TrainingView.vue') },
+    { path: '/guide', component: () => import('../views/GuideView.vue') },
     { path: '/history', component: () => import('../views/HistoryView.vue') },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],

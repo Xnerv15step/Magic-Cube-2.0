@@ -368,15 +368,8 @@ body {
   }
 }
 
-#notation-toggle {
-  display: none; /* 桌機預設隱藏按鈕 */
-}
-
+/* 轉法面板改為按需載入，桌機與手機都提供展開按鈕。 */
 @media (max-width: 768px) {
-  #notation-toggle {
-    display: inline-block; /* 手機才顯示按鈕 */
-  }
-
   .app-container {
     flex-direction: column;
   }
@@ -755,4 +748,47 @@ body.dark-mode .favorite-button[aria-pressed='true'] {
   color: var(--text-primary);
   margin: 1rem 0 0;
   overflow-wrap: anywhere;
+}
+
+/* Phase 6：沿用既有色彩，補足可閱讀的教學與離線操作。 */
+.guide-page {
+  max-width: 850px;
+  margin: 0 auto;
+  text-align: left;
+}
+.guide-section {
+  margin: 1.4rem 0;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.guide-section a,
+.move-notation-table a {
+  color: var(--accent-color);
+}
+.guide-steps {
+  padding-left: 1.6rem;
+}
+.guide-steps li {
+  margin: 1rem 0;
+}
+.guide-steps h4,
+.guide-steps p {
+  margin: 0.35rem 0;
+}
+.guide-section input[type='search'] {
+  display: block;
+  width: min(100%, 420px);
+  padding: 0.6rem;
+  color: var(--text-primary);
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font: inherit;
+}
+.guide-notation {
+  width: 100%;
+  margin: 0.5rem 0;
+}
+.guide-feedback {
+  color: var(--text-secondary);
 }

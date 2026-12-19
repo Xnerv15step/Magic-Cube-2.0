@@ -7,6 +7,7 @@
 - 純邏輯放在 services/utils，Vue 元件負責渲染與互動。跨頁狀態有實際需求時才評估 Pinia。
 - 非營利、本地優先，不要求帳號或後端；設定用 localStorage，日後大量紀錄使用 IndexedDB（評估 Dexie），提供資料備份、匯入與版本遷移。
 - 3D 轉動動畫是後續選擇性擴充，Phase 4 已延後，不列為 3.0 正式發布條件。保留原始靜態圖片；評估 cubing.js/Three.js，公式動畫須按需載入，避免每張卡片建立 WebGL。
+- 離線支援使用原生 Service Worker、Cache Storage 與建置產物清單；僅使用者手動下載，不快取非靜態資料、不清除 IndexedDB 或其他網站快取，不強制重載正在練習的頁面。
 - 將新依賴的用途、版本及風險寫入文件，提交 lockfile；測試等工具不進入正式瀏覽器程式。
 - 修改後執行 npm run lint、npm run format:check、npm test、npm run build 及適用的 E2E 測試。失敗須修復或清楚記錄，不得宣稱未跑過的測試已通過。
 - 使用獨立分支及 PR，不直接修改 main 或變更 GitHub Pages 設定。正式發布前確認 Pages 設定及路徑。
