@@ -1,10 +1,13 @@
 <script setup lang="ts">
+import { RouterLink } from 'vue-router'
 import { moves, explanations } from '../data/notationData'
 defineProps<{ open: boolean }>()
 </script>
 <template>
   <aside id="notation-panel" class="move-notation-table" :class="{ open }">
     <h2 class="notation-title">魔方轉動代號</h2>
+    <p>以正對該面時的視角判斷順、逆時針。</p>
+    <RouterLink to="/guide">完整學習指南</RouterLink>
     <table class="notation-table">
       <thead>
         <tr>

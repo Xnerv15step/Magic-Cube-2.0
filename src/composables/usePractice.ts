@@ -9,7 +9,6 @@ import {
   type InjectionKey,
 } from 'vue'
 import * as db from '../db/practiceDb'
-import { createBackup, parseBackup } from '../services/backup'
 import {
   DEFAULT_SESSION,
   DEFAULT_SESSION_ID,
@@ -173,9 +172,14 @@ function createPractice() {
   }
   async function exportBackup() {
     // 匯出以資料庫當下快照為準，不包含尚未寫入的成績。
-    return enqueue(async () => createBackup(await db.readPracticeData()))
+    return enqueue(async () => {
+      // 備份驗證只在使用備份功能時載入，首頁計時不需要這個模組。
+      const { createBackup } = await import('../services/backup')
+      return createBackup(await db.readPracticeData())
+    })
   }
   async function importBackup(contents: string) {
+    const { parseBackup } = await import('../services/backup')
     const backup = parseBackup(contents)
     return enqueue(async () => {
       const counts = await db.mergePracticeData(backup)

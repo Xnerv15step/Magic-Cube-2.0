@@ -1,15 +1,22 @@
 <script setup lang="ts">
-import { onMounted, ref, watch } from 'vue'
-import { RouterLink, RouterView } from 'vue-router'
+import { defineAsyncComponent, onMounted, ref, watch } from 'vue'
+import { RouterLink, RouterView, useRoute } from 'vue-router'
 import { providePractice } from './composables/usePractice'
 import { provideToast } from './composables/useToast'
 import { readSetting, writeSetting } from './utils/storage'
-import NotationPanel from './components/NotationPanel.vue'
+const NotationPanel = defineAsyncComponent(() => import('./components/NotationPanel.vue'))
 
 const { toast, copy, dismiss } = provideToast()
 const { error, pending, busy, retryPending } = providePractice()
 const dark = ref(readSetting('theme') === 'dark')
 const notationOpen = ref(false)
+const route = useRoute()
+watch(
+  () => route.path,
+  () => {
+    notationOpen.value = false
+  },
+)
 const links = [
   { to: '/', text: '首頁' },
   { to: '/f2l', text: 'F2L 公式庫' },
@@ -17,6 +24,7 @@ const links = [
   { to: '/pll', text: 'PLL 公式庫' },
   { to: '/training', text: '公式訓練' },
   { to: '/history', text: '練習紀錄' },
+  { to: '/guide', text: '學習指南' },
 ]
 function applyTheme() {
   document.body.classList.toggle('dark-mode', dark.value)
@@ -45,6 +53,7 @@ watch(dark, (isDark) => {
         </button>
         <button
           id="notation-toggle"
+          class="nav-button"
           type="button"
           :aria-expanded="notationOpen"
           aria-controls="notation-panel"
@@ -62,7 +71,7 @@ watch(dark, (isDark) => {
       </div>
       <section id="content-display" class="content"><RouterView /></section>
     </main>
-    <NotationPanel :open="notationOpen" />
+    <NotationPanel v-if="notationOpen" :open="notationOpen" />
     <div v-if="toast" class="copy-toast" role="status">
       <span>{{ toast.message }}</span>
       <button

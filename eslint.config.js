@@ -27,8 +27,12 @@ export default [
     languageOptions: { globals: globals.browser },
   },
   {
-    files: ['*.config.{js,ts}', 'tests/**/*.ts'],
+    files: ['*.config.{js,ts}', 'tests/**/*.ts', 'scripts/**/*.ts'],
     languageOptions: { globals: globals.node },
+  },
+  {
+    files: ['scripts/offline-worker.js'],
+    languageOptions: { globals: globals.serviceworker },
   },
   prettier,
 ]
