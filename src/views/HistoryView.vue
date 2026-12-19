@@ -6,6 +6,7 @@ import type { Solve, SolvePenalty } from '../types/practice'
 import { formatResult, formatTime } from '../services/timer'
 import { formatStatistic, practiceStatistics } from '../services/statistics'
 import SolveTrend from '../components/SolveTrend.vue'
+import AppIcon from '../components/AppIcon.vue'
 import { MAX_BACKUP_BYTES } from '../services/backup'
 
 const practice = usePractice()
@@ -178,7 +179,8 @@ async function upload(event: Event) {
           title="複製打亂公式"
           @click="copy(solve.scramble, '打亂公式已複製！')"
         >
-          {{ solve.scramble }}
+          <span class="algorithm-text">{{ solve.scramble }}</span>
+          <AppIcon class="copy-icon" name="copy" :size="16" />
         </button>
         <div class="history-penalty">
           <label :for="'penalty-' + solve.id">手動判定</label>

@@ -44,6 +44,7 @@
   --space-5: 1.25rem;
   --space-6: 1.5rem;
   --page-width: 1560px;
+  --mobile-nav-height: 64px;
 }
 body.dark-mode {
   color-scheme: dark;
