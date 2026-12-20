@@ -65,3 +65,7 @@ Timer 類別只持有 idle/inspecting/running/stopped 與毫秒數，依賴單�
 ## 測試與部署
 
 Vitest 測試時間計算、狀態、休閒打亂限制、搜尋及資料遷移；Playwright 驗證真實 Chromium 操作、路由、圖片、手機版、鍵盤和提示。CI 執行格式、lint、測試與正式建置。GitHub Pages workflow 只允許手動從 main 發布，避免直接改動既有線上網站。
+
+## 後續素材授權整理
+
+素材改用來源明確的教學圖片，保留 119 組既有案例、公式、圖片路徑、靜態 CaseImage 及按需載入機制。轉換與授權細節參閱 [ASSETS.md](../ASSETS.md)，不影響歷史發布紀錄。

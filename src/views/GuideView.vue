@@ -37,6 +37,9 @@ const steps = [
   },
 ]
 const query = ref('')
+const assetTermsUrl = import.meta.env.BASE_URL + 'ASSET-TERMS.txt'
+const softwareLicenseUrl = import.meta.env.BASE_URL + 'LICENSE.txt'
+const noticesUrl = import.meta.env.BASE_URL + 'THIRD_PARTY_NOTICES.txt'
 const filteredMoves = computed(() => {
   const value = query.value.trim().replace(/[’′]/g, "'").toLowerCase()
   return moves.filter((move) =>
@@ -106,6 +109,28 @@ const filteredMoves = computed(() => {
         </tbody>
       </table>
       <p v-if="!filteredMoves.length">查無符合的外層或雙層記號。</p>
+    </section>
+    <section class="guide-section" aria-labelledby="license-title">
+      <h2 id="license-title">授權與素材來源</h2>
+      <p>Magic Cube 免費提供魔方練習，專案自身程式碼採非商業授權。</p>
+      <p>
+        F2L、OLL、PLL 教學圖片改編自
+        <a href="https://1hrbld.tw/downloads/" target="_blank" rel="noopener noreferrer"
+          >一小時學盲解</a
+        >
+        的公開教學素材。素材可免費使用及修改，但不得冒稱作者、轉售或誤示原作者背書。本站不代表原作者推薦或贊助。
+      </p>
+      <ul>
+        <li>
+          <a :href="assetTermsUrl" target="_blank" rel="noopener noreferrer">教學素材使用規範</a>
+        </li>
+        <li>
+          <a :href="softwareLicenseUrl" target="_blank" rel="noopener noreferrer"
+            >程式碼授權（PolyForm Noncommercial）</a
+          >
+        </li>
+        <li><a :href="noticesUrl" target="_blank" rel="noopener noreferrer">第三方套件授權</a></li>
+      </ul>
     </section>
     <OfflinePanel />
   </div>
