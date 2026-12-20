@@ -186,7 +186,7 @@ button[aria-pressed='true']:not(.favorite-button):not(.theme-button) {
   max-width: 100%;
   height: auto;
   object-fit: contain;
-  /* 情境圖維持原始顏色，在兩種主題都使用淺底，灰階 OLL 也能辨識。 */
+  /* 情境圖在兩種主題都使用淺底，保留 OLL 色塊與 PLL 方向辨識。 */
   mix-blend-mode: multiply;
 }
 .image-fallback {

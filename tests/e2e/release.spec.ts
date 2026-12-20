@@ -24,13 +24,13 @@ test('正式建置各路由與 119 張案例圖皆可載入，未開啟外部連
     await expect(page.getByRole('heading', { level: 2, name })).toBeVisible()
     const images = page.locator('.formula-card img')
     await expect(images).toHaveCount(count)
-    // 強制載入畫面外的 lazy image，確認瀏覽器確實能解碼所有原始圖檔。
+    // 強制載入畫面外的 lazy image，確認瀏覽器確實能解碼所有情境圖檔。
     const valid = await images.evaluateAll(async (elements) =>
       Promise.all(
         (elements as HTMLImageElement[]).map(async (image) => {
           image.loading = 'eager'
           await image.decode()
-          return image.naturalWidth > 0 && image.naturalHeight > 0
+          return image.naturalWidth === 512 && image.naturalHeight === 512
         }),
       ),
     )
@@ -46,6 +46,13 @@ test('正式建置各路由與 119 張案例圖皆可載入，未開啟外部連
   ] as const) {
     await page.goto('./#/' + hash)
     await expect(page.getByRole('heading', { level: 1, name })).toBeVisible()
+  }
+  await page.goto('./#/guide')
+  await expect(page.getByRole('heading', { name: '授權與素材來源' })).toBeVisible()
+  for (const file of ['ASSET-TERMS.txt', 'LICENSE.txt', 'THIRD_PARTY_NOTICES.txt']) {
+    const response = await page.request.get('./' + file)
+    expect(response.ok()).toBe(true)
+    expect(await response.text()).not.toContain('<!doctype html>')
   }
   expect(pageErrors).toEqual([])
   expect(failed).toEqual([])
