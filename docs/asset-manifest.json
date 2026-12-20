@@ -1,0 +1,975 @@
+[
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F01.png",
+    "sourceFile": "F2L - 01.png",
+    "sourceSha256": "90cfb8e9543a114de21028bc4b8e0a0a656d1a1beb8361bf1a98b1b53019fb3b",
+    "rotationClockwise": 0,
+    "outputSha256": "2467a8b9b3fe2094bb5b8e279ef66c74e2fffab91343bdde1d97774fcf952c80"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F02.png",
+    "sourceFile": "F2L - 02.png",
+    "sourceSha256": "875d25310995e38044630faa20d605686ee21bd4a408bdf4eb250c523ffcf33c",
+    "rotationClockwise": 0,
+    "outputSha256": "40eaf3a7dd633f413e63287bada6e040d9b488c2902238b3c2aa120f5c3a06e1"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F03.png",
+    "sourceFile": "F2L - 03.png",
+    "sourceSha256": "879368eb709cff7ce7d03342cc98c8f7ea03f6b2096c671ee9f24ff7eacfd949",
+    "rotationClockwise": 0,
+    "outputSha256": "fc6d58d0e1c515f67f17aa84d4115c297750614f74fdba4e137577b093500c6d"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F04.png",
+    "sourceFile": "F2L - 04.png",
+    "sourceSha256": "80f6b9dcdb2020306fd991ef9d6ad0d582e5f536173ef3433a1ec7e5baf7911d",
+    "rotationClockwise": 0,
+    "outputSha256": "2d560b88b2a2d1cfa0889c542117ed8af9755874605d2125455d21ae7741deb3"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F05.png",
+    "sourceFile": "F2L - 05.png",
+    "sourceSha256": "6184fcbb28c644138feac82a52fc21a2f647203a23ff2e94ccf83bb15bbd8c36",
+    "rotationClockwise": 0,
+    "outputSha256": "2923fd78b6ad6c18a93301a637be40c1610d6fe15f76e610bef04f9b95445d05"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F06.png",
+    "sourceFile": "F2L - 06.png",
+    "sourceSha256": "b3b39b1ed1065fa1a62c56e92b93856995499d5339d2b9f6eca0a5fe54b21026",
+    "rotationClockwise": 0,
+    "outputSha256": "05284e87915d051de77326e9f3dbdf235b4ea01faa035b21e914ef1a38685136"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F07.png",
+    "sourceFile": "F2L - 07.png",
+    "sourceSha256": "5c3d435b65db885c0d45144d3cca1f3c1eac98e6720fd99211ff1fb402bdf159",
+    "rotationClockwise": 0,
+    "outputSha256": "a8d56aa70f212b67e5158a584a1ed2a185848c939e91c35f9b9acd146105d262"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F08.png",
+    "sourceFile": "F2L - 08.png",
+    "sourceSha256": "ef1e92677668ef232c01acad65f95f770ce9c98e74d20f8ec94bfcc046025963",
+    "rotationClockwise": 0,
+    "outputSha256": "d40a03b72c984a8180829f33795f4361bcb8515a75153162a6b59cb4c0928b6c"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F09.png",
+    "sourceFile": "F2L - 09.png",
+    "sourceSha256": "b93f53bc37fd5b941061f3d0ef03386175143a95c702a1667021e623c7c9af49",
+    "rotationClockwise": 0,
+    "outputSha256": "98a360ba444f6b9205db49f400fe8caa42eb22f78f69ecc0fdeb12af33bbe4d9"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F10.png",
+    "sourceFile": "F2L - 10.png",
+    "sourceSha256": "2f8b5e06890c10dbdd4916d561861dc8fc1c6b19f8d012ebd41d1a334fd8e106",
+    "rotationClockwise": 0,
+    "outputSha256": "759b1bab84f584dc12956f05fe3ae3997b5b01bccdd036cb438d1ebbda0bb1f2"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F11.png",
+    "sourceFile": "F2L - 11.png",
+    "sourceSha256": "60de2d81e8483b7368026ec3201c8f56661962d2f8ca5442350ce75bf5d7e66f",
+    "rotationClockwise": 0,
+    "outputSha256": "8f1c94cc0e98b9d4100da6f7d4da33bb803d37ebbe88d0289a4bc277f457e4d7"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F12.png",
+    "sourceFile": "F2L - 12.png",
+    "sourceSha256": "5a4fb847ca7d9b111f4d29539a6e35bed1f6be34f7f4573b1f7aa407304e3c9b",
+    "rotationClockwise": 0,
+    "outputSha256": "6deeeed196c4519304e6fa701bc084af56a1213b09af6992f36b19f238db9c73"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F13.png",
+    "sourceFile": "F2L - 13.png",
+    "sourceSha256": "750af461140e90cc48439bc6f1adff834a4f6bebc020ae366b37d069adc45892",
+    "rotationClockwise": 0,
+    "outputSha256": "8804ebb05f2251dae4651fa17a60b30ee84fedc61e510cc753d4b32ae238586d"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F14.png",
+    "sourceFile": "F2L - 14.png",
+    "sourceSha256": "43400fc7d9bf05e90b08b568d29b0c4e80b09d2450806065af2b6aa85a9a1e35",
+    "rotationClockwise": 0,
+    "outputSha256": "7d98ccdbe98577caa44325d09a5f2eb7d3992cdaafecef758d198c906fc580cb"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F15.png",
+    "sourceFile": "F2L - 15.png",
+    "sourceSha256": "61b078fe2995dc4f264b55d60950b8bf55c6e3443702bd1ab1287ba2a58bc9fa",
+    "rotationClockwise": 0,
+    "outputSha256": "a6e433ddb41fd6a9f9d735a652593995855087c23c570c6052596c38a8e1ccf8"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F16.png",
+    "sourceFile": "F2L - 16.png",
+    "sourceSha256": "c13ac393fe3ee224f0dc4ffff8d7da083e93f160039fc4d3ee33ba9e91cbaa6f",
+    "rotationClockwise": 0,
+    "outputSha256": "636668afd3507cfc81cb54cb416f0cb69a1997ae4c77507ee3451b04a163557a"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F17.png",
+    "sourceFile": "F2L - 17.png",
+    "sourceSha256": "52cd146cda36134b727cf92045fbc80837461f16f48867026d73bf731f7bdeba",
+    "rotationClockwise": 0,
+    "outputSha256": "2578024f95caaab1d7d06df5c5cdec9b2b83b53fb7b669ee34e250f93287cec7"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F18.png",
+    "sourceFile": "F2L - 18.png",
+    "sourceSha256": "ff90cb248c3eeadfdf779df99906afdb5633b452fa9da540fc46da47981e2635",
+    "rotationClockwise": 0,
+    "outputSha256": "bed80afd3db897b13863d57e202a0817742e26bc15b9be0d9ad51397be020ecc"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F19.png",
+    "sourceFile": "F2L - 19.png",
+    "sourceSha256": "df7574598a1d47eb0009bf227762b4f2ee5ad17e716f026047a3f6521e98d692",
+    "rotationClockwise": 0,
+    "outputSha256": "4fd09cf62628aefaac594e6397fe2ddb5464d283297c8593db751d4ddf5852fd"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F20.png",
+    "sourceFile": "F2L - 20.png",
+    "sourceSha256": "4c073cf7b9f25b4e4888b830290c0083c822ad54e9be074c1e4b3d6976e73a6a",
+    "rotationClockwise": 0,
+    "outputSha256": "bb524af37fd5d5b95bd2f1ee93203b3e09729cb2beeae616bf91c2dbe73c50b1"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F21.png",
+    "sourceFile": "F2L - 21.png",
+    "sourceSha256": "c0fd8f6254f263e4d2e83b9e478bf559b9111dcf54478a7cb42cf8613eface62",
+    "rotationClockwise": 0,
+    "outputSha256": "2c0269461003c57e4bf87ae0fb79f3891da8e13464f652ec54f64261c5af6835"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F22.png",
+    "sourceFile": "F2L - 22.png",
+    "sourceSha256": "c1b47c5ab8f1f3fb62699d996e33b9434398d09130c9fe1072e329a9d02c4ad8",
+    "rotationClockwise": 0,
+    "outputSha256": "6738378ab05c3be9e32c73bb7b30ea575478cff4dcb96b2c3c525ed419679f3f"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F23.png",
+    "sourceFile": "F2L - 23.png",
+    "sourceSha256": "9b006b415bc707651891e097a60846897dc295dcfaa9605f2bbd75e4c7a381ef",
+    "rotationClockwise": 0,
+    "outputSha256": "4ee3ed3b989fea7147879a938a6f8b0c49662e498ebb7c3ce2e481602dce562c"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F24.png",
+    "sourceFile": "F2L - 24.png",
+    "sourceSha256": "846c25deb84f1f5f57a8bd4980c9176b450aa3ee102987febc0db317c1fea54f",
+    "rotationClockwise": 0,
+    "outputSha256": "454e192f4c7aae7f6f285fc77a6da3e93e37c1e1f5dea8bcfe53aa7851671b9c"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F25.png",
+    "sourceFile": "F2L - 25.png",
+    "sourceSha256": "3ec03c01c71f8c713508d9ace5946f1f4b5c46e7633d43f988096e2923d12dc4",
+    "rotationClockwise": 0,
+    "outputSha256": "edcedea60d65c553c03be67b84118472d937e6b35391ebe1e25a3b78ed00e9b6"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F26.png",
+    "sourceFile": "F2L - 26.png",
+    "sourceSha256": "f77afa0d912413ac99bf54c35977036a9b3abf7b6b8aec3507f97445bac60bfc",
+    "rotationClockwise": 0,
+    "outputSha256": "1c01bb4553762a8b3a892d9b5dc466372941ecb9936223db4bf2062d81907ee9"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F27.png",
+    "sourceFile": "F2L - 27.png",
+    "sourceSha256": "32d0a5082f8134e8ffdc37177135e15a4a8ff7a92f0d82235c5daebe765cb4fa",
+    "rotationClockwise": 0,
+    "outputSha256": "44fdaa7580404d62ad31b06f6c7cc599ec23d7ac3d2b4b6548b4c681f3f6d099"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F28.png",
+    "sourceFile": "F2L - 28.png",
+    "sourceSha256": "00060e5c41bc3e62fd9632e606bc090bf9e78dbb6c5388ba3407a22baf77983f",
+    "rotationClockwise": 0,
+    "outputSha256": "ca49700071bd757879542f9c7d2555cc903f05b0ce58bf3665e61c4081481c86"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F29.png",
+    "sourceFile": "F2L - 29.png",
+    "sourceSha256": "68148c7f44cfb70c0ff5941966679fdc02c2ac3d7544bab5c9b209257b32a610",
+    "rotationClockwise": 0,
+    "outputSha256": "ca31da9bcabfcc156a2859a0195a3625ee61af4d1c69d7410c0d514aaca91e7a"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F30.png",
+    "sourceFile": "F2L - 30.png",
+    "sourceSha256": "8ae4ecfaac82bc0e3dfae717828c0028e428eaa4125f408063a08ab0e96e8560",
+    "rotationClockwise": 0,
+    "outputSha256": "8216b511f5f9f00e4b601bc8b2c183a47fa83e13adba421e8e25db7212183fa3"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F31.png",
+    "sourceFile": "F2L - 31.png",
+    "sourceSha256": "81de8e80f850cc4f499109c7eb0553ea60f3a91d392641f521d7df168251cbcc",
+    "rotationClockwise": 0,
+    "outputSha256": "6ee0deb916d6aadfa9959a803996dff5ff4e114ee05ddb81b890af572553beee"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F32.png",
+    "sourceFile": "F2L - 32.png",
+    "sourceSha256": "4a8b7888d6e1e42f3d6791cb524a8284f0f3a3a810cca20fef78702a4705b1aa",
+    "rotationClockwise": 0,
+    "outputSha256": "084768d7ca287c7c64cbaede9f35e51c50ecd82d485fd3d6098205e93b1c546d"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F33.png",
+    "sourceFile": "F2L - 33.png",
+    "sourceSha256": "21ab8f3dbba16cbfc08b4ac3eb81396bfcb6e1c05c74eb5d4505c0a4fcc47f93",
+    "rotationClockwise": 0,
+    "outputSha256": "bab0c7d54ae1c3dbdeb489503a0aa2d5484b334c909a1fc9545cd6fb7350726d"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F34.png",
+    "sourceFile": "F2L - 34.png",
+    "sourceSha256": "23bbeca9594138c3293608b0aaaf4b56e0b6577ff384ec9658db05ccd826b784",
+    "rotationClockwise": 0,
+    "outputSha256": "2108399ffc8f1dee98974debb5d34c6d4f2991e7bde8d28d2d861d24dc3930e8"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F35.png",
+    "sourceFile": "F2L - 35.png",
+    "sourceSha256": "3510233192c5d6fd37cb8e4340c1e49c248a9caf886f872ae426c1b88b2cb14b",
+    "rotationClockwise": 0,
+    "outputSha256": "81bc6fa0d34fef6571d7c8e4b1406cbb2d3b6140b500746178e99322d8a0a586"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F36.png",
+    "sourceFile": "F2L - 36.png",
+    "sourceSha256": "a7b9af728d76c6296b3e9258c8dcf573a6a4393eda1448c480f21266fb18a31c",
+    "rotationClockwise": 0,
+    "outputSha256": "b9b7603a0dc89db6313027656ac8d11703b748de2962b6a7f37828288b30023c"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F37.png",
+    "sourceFile": "F2L - 37.png",
+    "sourceSha256": "0cf44596bf26e3229b569934763585e26e329abb6718a6e6306a9344fbc95a28",
+    "rotationClockwise": 0,
+    "outputSha256": "8032e6f934dcc0d922ba230f58b6efa3e9be416c728177b450776fcff3b6077b"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F38.png",
+    "sourceFile": "F2L - 38.png",
+    "sourceSha256": "939a900b3e93b16a4ed94c783b48d437dbb68f8176179f86cd26c110983a29c9",
+    "rotationClockwise": 0,
+    "outputSha256": "3c9f9d63c9c9ef402f75d1c7699f7f913fdc737958d7c3b1f34e8d25bcec4149"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F39.png",
+    "sourceFile": "F2L - 39.png",
+    "sourceSha256": "599014aedb243de402828e7429135b23c5deb6840ae961555acda15cdfdb7ea7",
+    "rotationClockwise": 0,
+    "outputSha256": "6c81f1b047538fa4aa4a279e30bee9bd3dd966c700a10941c8ad214782bf3341"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F40.png",
+    "sourceFile": "F2L - 40.png",
+    "sourceSha256": "f2b066343466839e319df49773c006bc028e91fd4d504bfe5a6bfbb1252da6ef",
+    "rotationClockwise": 0,
+    "outputSha256": "05bceb9d6f247391229ed3002aa23e434c12deff022432d3b772b19ade73717c"
+  },
+  {
+    "category": "F2L",
+    "file": "public/images/f2l/F41.png",
+    "sourceFile": "F2L - 41.png",
+    "sourceSha256": "a80e70266b9e7dc2b5da8048cd838cbd4ad873d5f9643a8f7411660e7356888c",
+    "rotationClockwise": 0,
+    "outputSha256": "75626a7c0dd5ac531deebc47278c07deca57e970a01cdd31ce0192b2c10712e2"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O01.png",
+    "sourceFile": "OLL - 01.png",
+    "sourceSha256": "f383b54c600a13dce251d8ef0a91e62ffc0b75667ae657e403b9e254fe1b12f2",
+    "rotationClockwise": 0,
+    "outputSha256": "f1f89a429b26c9ecb856607e6c77aaa3c071b300b65045eae8cadd75c9eb4b7a"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O02.png",
+    "sourceFile": "OLL - 02.png",
+    "sourceSha256": "dcd398f96488610daa71b75a6a7e860a8a39058117f0ef6cde59ffcce84f1183",
+    "rotationClockwise": 0,
+    "outputSha256": "652de46d3fc6651f873a1c752dbabda4107f0d85912e52cf68de7642a712680f"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O03.png",
+    "sourceFile": "OLL - 03.png",
+    "sourceSha256": "2754ce0f380aeb842256f67c6c4bd94336342d96bcdb20a2fbfba2403e4fdd60",
+    "rotationClockwise": 90,
+    "outputSha256": "1158c1d0d07a68f68a5cf44576f1bb4b9a68d786ef12e92613a9b729eb409975"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O04.png",
+    "sourceFile": "OLL - 04.png",
+    "sourceSha256": "c40cf824748690b3d16855cb7889f523e6591436a0cdcca3fe1b01c76572263e",
+    "rotationClockwise": 90,
+    "outputSha256": "ec6f8876ff1d992c9a6f746c9de183b53bd4a6c4ce9d45f019d482d743ca78dc"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O05.png",
+    "sourceFile": "OLL - 05.png",
+    "sourceSha256": "01cce7ccb8047b05ef2b7c7f14bef1f49ae39301ed3481edd38eaa76070f804a",
+    "rotationClockwise": 0,
+    "outputSha256": "8bde35739256a10cec8c0813467b76527efc7476765116bc306ec8264c72b7f6"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O06.png",
+    "sourceFile": "OLL - 06.png",
+    "sourceSha256": "a94629c4066255185bf8db29ea8b6a245bac164ba2be027c0cf3b5c9e75e381d",
+    "rotationClockwise": 0,
+    "outputSha256": "46612570dd537e9769842a296f7802d7738f4d2fde66a98785012e3e07d076fe"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O07.png",
+    "sourceFile": "OLL - 07.png",
+    "sourceSha256": "ffe2df483c356a2cf0ad5a542d48a44d2b5285971c471e0ff4c2daf60ced9820",
+    "rotationClockwise": 0,
+    "outputSha256": "5ecaaa488b148ed0dffbe86e2506a9105e1bbc6704a9f05474d254b2498e37a2"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O08.png",
+    "sourceFile": "OLL - 08.png",
+    "sourceSha256": "cbda2860bdbac235d84df1341ae6e88db8a5d208a5b9833f0be5ddada590eae8",
+    "rotationClockwise": 0,
+    "outputSha256": "fc0c669046f52f6f09647cf308244bc14214a5109863d6657033cb09ccfacd6a"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O09.png",
+    "sourceFile": "OLL - 09.png",
+    "sourceSha256": "079034a1a5a35f69cf3365311e3bba4bc1fc8931234ec12784708ce055e6a81d",
+    "rotationClockwise": 0,
+    "outputSha256": "26ea92c054a43aa1bb45a1843d7798cded11a4d44ae30cc6f1a90178c0894855"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O10.png",
+    "sourceFile": "OLL - 10.png",
+    "sourceSha256": "1c4ff6846324795ee70bde87b5f2945669a9386c319e48ca85aa5135e0abb39f",
+    "rotationClockwise": 0,
+    "outputSha256": "48a76bdd46d453924aea4f979e124c7bb3152e6535f5190331faac0a3aaf604d"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O11.png",
+    "sourceFile": "OLL - 11.png",
+    "sourceSha256": "fe5f09e5074cd3ecd36bb67ad1dda5c13e78f93e7d50bcd18cfef722fd892013",
+    "rotationClockwise": 0,
+    "outputSha256": "9b7632b516daa4091cff2df4314634da4ef9823cf56e05b7b6110a3a92dfaea0"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O12.png",
+    "sourceFile": "OLL - 12.png",
+    "sourceSha256": "7c4d152daf5da578e75886a9565a70b1784a8abb9725198db3086e2de1cf5c39",
+    "rotationClockwise": 180,
+    "outputSha256": "cd96d3bd182bd69ae45eb133ac5e006166b19b6b9348326bf3ae74c8291af5d8"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O13.png",
+    "sourceFile": "OLL - 13.png",
+    "sourceSha256": "7ef4433618877f7afe6de14beb848f2747f79219322832d8c98f47be409be416",
+    "rotationClockwise": 0,
+    "outputSha256": "f2eb1bf194ccad2014deb7921092937dc6ed7403051b3f5a09a37abfaf9df89d"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O14.png",
+    "sourceFile": "OLL - 14.png",
+    "sourceSha256": "e810f4fe37e921135c3ecd3f2873e35bdfd603bd2a3d4c95ab8c55b450c66411",
+    "rotationClockwise": 0,
+    "outputSha256": "a7f4efdd380185a63bdec234f4b5d040ca8cb02de7758dbd422d2f8b2fe8e752"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O15.png",
+    "sourceFile": "OLL - 15.png",
+    "sourceSha256": "41b993bd2f73dcf16026b1898a0cf8f6e97c256349bfd1a419716724e8e466d9",
+    "rotationClockwise": 0,
+    "outputSha256": "bf5008376553f2aef5888b1490aff8d2285fd94c4cc0d151f20e0c0fe4d7073a"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O16.png",
+    "sourceFile": "OLL - 16.png",
+    "sourceSha256": "3d66308e61f16746cddc44dc88bef861c782baf2a5ac29f075bdf2b81391222b",
+    "rotationClockwise": 180,
+    "outputSha256": "45ca408f62a89fefabc59e0c61fa5e0dbaa5769b70bcec6413f68464f6e2f0b4"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O17.png",
+    "sourceFile": "OLL - 17.png",
+    "sourceSha256": "450d3c18955b98445baa826f291fdbf95546e332f76043aef4aadff5c6a1662e",
+    "rotationClockwise": 0,
+    "outputSha256": "9159d410923183c43304d2e3eaf3c0d8dc22106a5f226427ef8bd87b55719927"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O18.png",
+    "sourceFile": "OLL - 18.png",
+    "sourceSha256": "70cea2473581a6d8145356ac250f8ae9b1d240566a4e78b58225bac4d9db1c9c",
+    "rotationClockwise": 0,
+    "outputSha256": "ff85d2d1c264f1e7b98489c169acc56b1e16d2657e4d7367e4abd3b76ddbed08"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O19.png",
+    "sourceFile": "OLL - 19.png",
+    "sourceSha256": "b369234adfd98843e7fcf6fea17e0c2652581c7de7425301209fd2eebbc1d32d",
+    "rotationClockwise": 0,
+    "outputSha256": "6fd3886f1eaaf9e5a17e136cb0897dba443d557232e012ce9d877ae889e4a3c6"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O20.png",
+    "sourceFile": "OLL - 20.png",
+    "sourceSha256": "1b8feec9ca3e4f5bc3531716a072402572fa5947138c48da5d1bc5b6681d054b",
+    "rotationClockwise": 0,
+    "outputSha256": "24f94f6f3bbd5a191f47d6da6b7e501eaab975632b3e986109c8823cb23ab87c"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O21.png",
+    "sourceFile": "OLL - 21.png",
+    "sourceSha256": "1e2a44600ca7cb40fbfe47e8670147b71175542885617848d34e19776a54bf13",
+    "rotationClockwise": 0,
+    "outputSha256": "c4e73973ac3bec95b78189089f8eafbfd19480b53baefccd9d678e25050bc6a3"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O22.png",
+    "sourceFile": "OLL - 22.png",
+    "sourceSha256": "b12c116056653a5c8b4ad5b46be624483fd86f778ae1e52054d31f4b2d9ad457",
+    "rotationClockwise": 0,
+    "outputSha256": "527fc7e84687f6db813ff3f2a3528a64b64f7344fc9bdddef01f1d356d0d5efc"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O23.png",
+    "sourceFile": "OLL - 23.png",
+    "sourceSha256": "b362403b3220aca2f887786fc23a20c074865b2d930799990f350d58b57574bb",
+    "rotationClockwise": 180,
+    "outputSha256": "de93fee1c9779e4df834d072e5a7e5969d5143102ca1c8f5a68b1b9dc4af53b2"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O24.png",
+    "sourceFile": "OLL - 24.png",
+    "sourceSha256": "b6558f23ff28ee32d4c13d03c93930e071480dbdfbb86e42675a22c1c7289cd7",
+    "rotationClockwise": 90,
+    "outputSha256": "784380a44c32ce4cb9176081c3c7918822a7cfccc2a85d0e14789b94131ab1ce"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O25.png",
+    "sourceFile": "OLL - 25.png",
+    "sourceSha256": "14bd8c2a2fa1d27a87554e9806e84f8249bc377944e29a81730dcb7912637793",
+    "rotationClockwise": 90,
+    "outputSha256": "126fe407c2f0d654006611d7d676f8a30e564d5892e0fa2355d34a087cf7179c"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O26.png",
+    "sourceFile": "OLL - 26.png",
+    "sourceSha256": "62392c13175b172a5a927f31310c6067abcca67895a29ecbec764035d6c6a7dc",
+    "rotationClockwise": 90,
+    "outputSha256": "4c01fd6237676a20bf0eacfb0c58ffab1545d9b7776faf3b79252e6e10e169b0"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O27.png",
+    "sourceFile": "OLL - 27.png",
+    "sourceSha256": "e1d6a828898b60367c8b59fb3cb734893126009107a6176a847f2ab42a1558d1",
+    "rotationClockwise": 180,
+    "outputSha256": "697a0ec186d8b1b68b61a2544477a32ca6beba61b8acb75223d595e85522ea14"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O28.png",
+    "sourceFile": "OLL - 28.png",
+    "sourceSha256": "ac1a4c721781d1643d9916f952cf32d4f2ef919eb10cdd153702b2c03c104268",
+    "rotationClockwise": 0,
+    "outputSha256": "ac4d97c0a985a311012b2422b14984b231c3fc77da52c1ca1a363401205d1342"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O29.png",
+    "sourceFile": "OLL - 29.png",
+    "sourceSha256": "7ba2d70689f2238d8107c0a4378bc6840f222a2a8950ee6b6def79ecf11d9021",
+    "rotationClockwise": 0,
+    "outputSha256": "36883aa90bbe85fe15ee9b12e0ba82c6c2eafac4a8eced0484f5c5fd8df0de88"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O30.png",
+    "sourceFile": "OLL - 30.png",
+    "sourceSha256": "a4ac62741038d9b1418d6e3463a1b1d940f1b00776735a705c92ff2168f1139a",
+    "rotationClockwise": 0,
+    "outputSha256": "6240ac45df277428d25ca18d818c5f1da9e24401a32cefa57e19ca5d7e9a24f8"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O31.png",
+    "sourceFile": "OLL - 31.png",
+    "sourceSha256": "3811d274171311e4987076be651392aca2fe3b399005fbce41c211a0d084b3b3",
+    "rotationClockwise": 180,
+    "outputSha256": "1db88036835569c9f1951d0f16f18c87f94a9220f8c323d78fb481bb404231f4"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O32.png",
+    "sourceFile": "OLL - 32.png",
+    "sourceSha256": "44e347bb17c33acab7aecef707fc8b2ffb60a1048a690792d954b3f48c25e0e9",
+    "rotationClockwise": 0,
+    "outputSha256": "3f4c37a5c4f16174ace2a350c2253a840feb351d237336d65858e852d208cbcd"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O33.png",
+    "sourceFile": "OLL - 33.png",
+    "sourceSha256": "931a9775c75161fcc4e3b5df55e8f77847e8a761e4d3165b4f24dafdc172a19a",
+    "rotationClockwise": 0,
+    "outputSha256": "bb87f496d4fc562c130134346982214d9b2490c1061405e5b5eb2fc2e894d6b7"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O34.png",
+    "sourceFile": "OLL - 34.png",
+    "sourceSha256": "e039890a27b43996640cb262b60ad2c820b0cd45bc16c042e6031b772b6508e9",
+    "rotationClockwise": 0,
+    "outputSha256": "13c87128aae6580a614fca965a69bac1101fed0a6b5bbb97f76e143f795c5b27"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O35.png",
+    "sourceFile": "OLL - 35.png",
+    "sourceSha256": "16da612ce7a45ad5ad2c34ac4b7805e6f28adf9857db38707d4beb2b428e9f1f",
+    "rotationClockwise": 0,
+    "outputSha256": "4d9b2cf2ffbcca56223fd94b09f81d7151f93f9785d282ec3f9aca4283c8b842"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O36.png",
+    "sourceFile": "OLL - 36.png",
+    "sourceSha256": "27d780f90cda81722dae2abfa2036ef94e84437f4790c3fd86ae7b8e5a149b23",
+    "rotationClockwise": 180,
+    "outputSha256": "91d41a91ea462003e00ebfa238d247293458e62102c6308491474834f1ce9fec"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O37.png",
+    "sourceFile": "OLL - 37.png",
+    "sourceSha256": "33b63016b4862b72ea457c0a7cbfcfe8de676c0a2e07d8c3af66584d9992f270",
+    "rotationClockwise": 0,
+    "outputSha256": "877a90b43b0d329fa6e076374856b005c6e21f8466f374e560e6a249ae071aac"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O38.png",
+    "sourceFile": "OLL - 38.png",
+    "sourceSha256": "711119ed7dc864ff6c5307debe4419de8274586bd6a31509782e071cfde1b5cc",
+    "rotationClockwise": 0,
+    "outputSha256": "a7b22bf5e46f4f250f572d5c710f26de31d35e88448510919568790a3ed4c4d3"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O39.png",
+    "sourceFile": "OLL - 39.png",
+    "sourceSha256": "627a19125637fac3ec8e2a291f1f141c14eb6fa9811fbc616df142f11406f299",
+    "rotationClockwise": 180,
+    "outputSha256": "d573a2dd8ea2f9c389d82a799a3de5712b91da08833d4f48aaaf52af8ff33bcc"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O40.png",
+    "sourceFile": "OLL - 40.png",
+    "sourceSha256": "b6447f9bdef85d86470475107e3b82e16ec5a5dfe45ef626b9c33ccc7bb3b85e",
+    "rotationClockwise": 0,
+    "outputSha256": "d0e6ab7a62d6d7972579258baed324c4d6e812530a975c0c323a74dbec91f25d"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O41.png",
+    "sourceFile": "OLL - 41.png",
+    "sourceSha256": "a095361b78623b92fd37b7e4cdcee25e0cdac7355943bf0eac37a127e74610f5",
+    "rotationClockwise": 0,
+    "outputSha256": "6603975a21b634c0aa5e6ec7b5ee1a3f7d78e48352552b2c19bdd528182f583d"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O42.png",
+    "sourceFile": "OLL - 42.png",
+    "sourceSha256": "e26b446c6536c4ab0b1754d3604af2d86b692da65c72b47998bc189de8bcd8c5",
+    "rotationClockwise": 0,
+    "outputSha256": "6b7fe08ed41cd554e904c27d910506c2fdc7587c0916a2835be08d9f532a5ff0"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O43.png",
+    "sourceFile": "OLL - 43.png",
+    "sourceSha256": "490df809b9bd79ae7b2cabc5e1a5d5531769756ba9026d51528c47e5d92ce8f5",
+    "rotationClockwise": 0,
+    "outputSha256": "416ac7f75529262f33ee67e14de66b80d3a326cd034556425e29927f2ea1d577"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O44.png",
+    "sourceFile": "OLL - 44.png",
+    "sourceSha256": "f3f46d3e2c8b9f6d50af1f8181c47fdf13bf75578920d9d0acd26e9e49827169",
+    "rotationClockwise": 0,
+    "outputSha256": "1c31ac6cf749dd0e3fa0cfa4b9b79e2f9241c01379f2e06c244af111e3898748"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O45.png",
+    "sourceFile": "OLL - 45.png",
+    "sourceSha256": "5b7f5e7767964a0d8081c983362f5a094fdb826345f660f0fed4f615cba22e66",
+    "rotationClockwise": 0,
+    "outputSha256": "684be55d46bc925df39fbe2db82a73f077569a8bd546ead1bf356eccea833dca"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O46.png",
+    "sourceFile": "OLL - 46.png",
+    "sourceSha256": "db6b7f86548d2b316b306d0d9ae936f58ac2dface0cd3c1d945bb3dbd5c2c8bd",
+    "rotationClockwise": 0,
+    "outputSha256": "a77a3aa2587c90fa2eb2d1749ebbb01659573261cafd9579da0b401376276cd4"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O47.png",
+    "sourceFile": "OLL - 47.png",
+    "sourceSha256": "8c26a52868e004fb91a8a5b3cf92bb4fb4f3fb7b1e5590e5e81b5435592f08de",
+    "rotationClockwise": 0,
+    "outputSha256": "4a083ea04e2fe059a764507722b9b35efe84d67c82b59b0f26def09a7f5bbecc"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O48.png",
+    "sourceFile": "OLL - 48.png",
+    "sourceSha256": "f93054f6a39480c9c1c8ba147f9cd01261da366bbaee58609e986ed464e9bc38",
+    "rotationClockwise": 0,
+    "outputSha256": "9163219d7f5deab7e54642b5bdbce4384ccbbd152eb8cc26ecdbf4032c5f7681"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O49.png",
+    "sourceFile": "OLL - 49.png",
+    "sourceSha256": "fa487bf67875c8e626e5e01cfb81840d8c4256b9c80a835adc5e74443d1e2c3e",
+    "rotationClockwise": 180,
+    "outputSha256": "2e8b77ff6724b97f0628e1417e56c663427f0381c08ee69a5f872d22345ea163"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O50.png",
+    "sourceFile": "OLL - 50.png",
+    "sourceSha256": "06b16457ff856f7f48396df5bfa7a684a69a92af30951a64dcd91c5982414532",
+    "rotationClockwise": 0,
+    "outputSha256": "c1b4f3bb7edd4cdc905d3ae66b7838ebf8a3b020886cdbf4629d699305204782"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O51.png",
+    "sourceFile": "OLL - 51.png",
+    "sourceSha256": "cdaf0f00c7283e71ef0e76feceb138e4cd77a529942ca59606841e909336506f",
+    "rotationClockwise": 180,
+    "outputSha256": "64170f33901b5b4dea6e2adc8c4bbbc90ac77e30c52ca115b261505c664fc48b"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O52.png",
+    "sourceFile": "OLL - 52.png",
+    "sourceSha256": "24e89041bf268bd670537a4c609f84b68b093a05c84b1c868cb314181815e57a",
+    "rotationClockwise": 180,
+    "outputSha256": "221bd745dc97bc24a00197826563eaaabce9966f89f15c136243e2096aa5fb2b"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O53.png",
+    "sourceFile": "OLL - 53.png",
+    "sourceSha256": "32cd6e4f721ad264797c68fe73da990f0f2b7dfc63f279b8e8eeeec8b68e14ba",
+    "rotationClockwise": 90,
+    "outputSha256": "3e3f70c1335639cbc1ccaf44d642dca8c76e3e392bdd2ad4bd6a6c8ebd6ce881"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O54.png",
+    "sourceFile": "OLL - 54.png",
+    "sourceSha256": "cb3f3cb878ab4d9efaffb3c20c388743add6a89af8429d103bf85a711de0ad38",
+    "rotationClockwise": 270,
+    "outputSha256": "4cdf24de3e767320fa6b694f773039c0bb556ebcd9f964f419df6d8e014caf37"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O55.png",
+    "sourceFile": "OLL - 55.png",
+    "sourceSha256": "b096b45a4122f3c0075541e655c2e2886989db71f114669128016980d29392b7",
+    "rotationClockwise": 90,
+    "outputSha256": "f1a6b774dcf353424aba0820879d3772daf547da75249a51dc77734ed887b98f"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O56.png",
+    "sourceFile": "OLL - 56.png",
+    "sourceSha256": "e53f419be731bafc600e617fa5f38b78751fc29bc14b2b34fd0dc89c5c2d51da",
+    "rotationClockwise": 0,
+    "outputSha256": "2cc1a8bffa9b3f39f4d6c185042561fb770d97ae4a5755e3fbf6443b8b14782c"
+  },
+  {
+    "category": "OLL",
+    "file": "public/images/oll/O57.png",
+    "sourceFile": "OLL - 57.png",
+    "sourceSha256": "67b501c53b37e564878ca54027679195b20ea7cdff9202a1312e17e2b6d5301f",
+    "rotationClockwise": 0,
+    "outputSha256": "35b5e042443f0b0f21c52ad7a11e2c7749587acdc7c868c60cd3ff20bc09829d"
+  },
+  {
+    "category": "PLL",
+    "file": "public/images/pll/Aa-Perm.png",
+    "sourceFile": "PLL - Aa perm.png",
+    "sourceSha256": "fcdc4fe7544d9e9ee8240a63143b3c2cd86e826094493806a7090c7912cb2aba",
+    "rotationClockwise": 0,
+    "outputSha256": "2d6c785fe6be4f6c087a6dcd8853d793d80592ff1219a8340ab272c53834bfb3",
+    "sideColors": "RGRBROBBGGOO"
+  },
+  {
+    "category": "PLL",
+    "file": "public/images/pll/Ab-Perm.png",
+    "sourceFile": "PLL - Ab perm.png",
+    "sourceSha256": "243bcc465edc3bc18bb4bbcdf7bb0a387738c1b1ba0d6dc65efa9b36b59b315d",
+    "rotationClockwise": 0,
+    "outputSha256": "26eaaca1c532924247ee7fc70150e29df0e95bbb601eade0da16c5b3e383dbf6",
+    "sideColors": "BGOGRGBBRROO"
+  },
+  {
+    "category": "PLL",
+    "file": "public/images/pll/E-Perm.png",
+    "sourceFile": "PLL - E perm.png",
+    "sourceSha256": "d4e060fd30eae94633ecc8816aa9492c41de6116443614013157a559b2680766",
+    "rotationClockwise": 0,
+    "outputSha256": "20ca39ebd54ad6c93d9f3b1993bf7c7afb48b81d8e20b512230c170cd0f07fd6",
+    "sideColors": "OGRBRGOBRBOG"
+  },
+  {
+    "category": "PLL",
+    "file": "public/images/pll/F-Perm.png",
+    "sourceFile": "PLL - F perm.png",
+    "sourceSha256": "1d82954b4fa9054f1b8d2319c2c6c485330d94849607555aa312d655a086105b",
+    "rotationClockwise": 0,
+    "outputSha256": "bedac422a9cfd18dfabd071a10220037720db8e360395529886b07a86310d3b0",
+    "sideColors": "ORGRGOROGBBB"
+  },
+  {
+    "category": "PLL",
+    "file": "public/images/pll/Ga-Perm.png",
+    "sourceFile": "PLL - Ga perm.png",
+    "sourceSha256": "c279d3e46b82a41917efe4916c5c24da4f48855d936df05e7c0535a71f3aed97",
+    "rotationClockwise": 0,
+    "outputSha256": "1a39842a504aa3bb517f3cfd760fb424d4128ee7bd0408502afefcf51a37ede8",
+    "sideColors": "ORGRBORGGBOB"
+  },
+  {
+    "category": "PLL",
+    "file": "public/images/pll/Gb-Perm.png",
+    "sourceFile": "PLL - Gb perm.png",
+    "sourceSha256": "eb28c040d7bb05e5889c289145d1e7b3c15fa8ec5a9fb10b516dcd8193472f9d",
+    "rotationClockwise": 0,
+    "outputSha256": "11982b9a80accdba98074fb5c66b841fc75abfe22cee4bf5aa053c609430b573",
+    "sideColors": "OBGRROROGBGB"
+  },
+  {
+    "category": "PLL",
+    "file": "public/images/pll/Gc-Perm.png",
+    "sourceFile": "PLL - Gc perm.png",
+    "sourceSha256": "0f3951aad12812d12ed93b2972ab98ae297d5b54a3934bf764f37c74904b5565",
+    "rotationClockwise": 0,
+    "outputSha256": "77b870ca968acdc224ee3d322707869f650d6ca07f5fa79d5530cb7c069a6649",
+    "sideColors": "GORBRBGGOOBR"
+  },
+  {
+    "category": "PLL",
+    "file": "public/images/pll/Gd-Perm.png",
+    "sourceFile": "PLL - Gd perm.png",
+    "sourceSha256": "daead9dcbe9f65b4f60d0a2d7c60b3ff67c96507287dfc77d1979a2608405fe0",
+    "rotationClockwise": 0,
+    "outputSha256": "005e5d81aa5947e131d93885f4dce1c43b39a0a9aa5a24791530db437746467e",
+    "sideColors": "ORGROORBGBGB"
+  },
+  {
+    "category": "PLL",
+    "file": "public/images/pll/H-Perm.png",
+    "sourceFile": "PLL - H perm.png",
+    "sourceSha256": "7c78712fe3c60ea0048b0ddc7f09e5b0c0825a42f32872a376ec8a97c95b83b2",
+    "rotationClockwise": 0,
+    "outputSha256": "bf75bc27d89af16387bbc029fca2ab9eb2375c0c6845d870739fe96b3237fb17",
+    "sideColors": "BGBOROGBGROR"
+  },
+  {
+    "category": "PLL",
+    "file": "public/images/pll/Ja-Perm.png",
+    "sourceFile": "PLL - Ja perm.png",
+    "sourceSha256": "03d5f07937e0732144869a6acfc243ad714a95e2be55f8f1ac298615c8affefe",
+    "rotationClockwise": 0,
+    "outputSha256": "0413b46898e2775ad327e98420de17bf3506a6b5c79552f70c7f596422c6f64f",
+    "sideColors": "RBBOOORRGGGB"
+  },
+  {
+    "category": "PLL",
+    "file": "public/images/pll/Jb-Perm.png",
+    "sourceFile": "PLL - Jb perm.png",
+    "sourceSha256": "d3e8075950106560ed7accbba1b744d18340e504b3c42b7f1ae5731b04a49176",
+    "rotationClockwise": 0,
+    "outputSha256": "3067c450cecdf9cc1440984d4e1e3015d65578ad7cce97091babd8439014591a",
+    "sideColors": "OOGRRORGGBBB"
+  },
+  {
+    "category": "PLL",
+    "file": "public/images/pll/Na-Perm.png",
+    "sourceFile": "PLL - Na perm.png",
+    "sourceSha256": "c3c75c9ab0f92dbb762be72d982607557d19e1a36797372253a4c6ecc3deb680",
+    "rotationClockwise": 0,
+    "outputSha256": "029652e1e667e90ddd7e50ea26d6f7fac80254edebfa739fc72d5f3b2b016fe7",
+    "sideColors": "RROGGBROOGBB"
+  },
+  {
+    "category": "PLL",
+    "file": "public/images/pll/Nb-Perm.png",
+    "sourceFile": "PLL - Nb perm.png",
+    "sourceSha256": "4f7118d8e2304b8d41bee18d599d0ba7ae1ddd5ae7d647c445de998d5d4b3f24",
+    "rotationClockwise": 0,
+    "outputSha256": "fa86540d9ea70cbb2f20ad6f12f68b9b864b76448f82a0cab2674f611dc684ce",
+    "sideColors": "ROOGBBRROGGB"
+  },
+  {
+    "category": "PLL",
+    "file": "public/images/pll/Ra-Perm.png",
+    "sourceFile": "PLL - Ra perm.png",
+    "sourceSha256": "e7101b1d9c1cfb118321f3ac459bb5786917e1d28f838b88dd151f4873029dde",
+    "rotationClockwise": 0,
+    "outputSha256": "7216245e719d18212551387027f65c12471e918ebbf717df2f408d26b159ee30",
+    "sideColors": "OBGRGORRGBOB"
+  },
+  {
+    "category": "PLL",
+    "file": "public/images/pll/Rb-Perm.png",
+    "sourceFile": "PLL - Rb perm.png",
+    "sourceSha256": "4786c39673a78db0cc9829accb6f8f8c27ededc41a19dec552aeac3b5849f2a0",
+    "rotationClockwise": 0,
+    "outputSha256": "27384dacd2eca7c8031da86688ca95d87751067167e2ba17ec354cbce999142d",
+    "sideColors": "GOBORGRGROBB"
+  },
+  {
+    "category": "PLL",
+    "file": "public/images/pll/T-Perm.png",
+    "sourceFile": "PLL - T perm.png",
+    "sourceSha256": "ac3a38ecf5cbde58dea2d5b3c8a82ff56ec9d8f91375391f3a6da284c4008624",
+    "rotationClockwise": 0,
+    "outputSha256": "b4581748145fed46e8b5da2bb7776f616797cbdfd79b75ce738b243ba5b0851a",
+    "sideColors": "OOGRBORRGBGB"
+  },
+  {
+    "category": "PLL",
+    "file": "public/images/pll/Ua-Perm.png",
+    "sourceFile": "PLL - Ua perm.png",
+    "sourceSha256": "1a1dc950332936adb0f1873247815ce77cb426400520df6faa70138683f7bbfc",
+    "rotationClockwise": 0,
+    "outputSha256": "fc6381754167a6a20b11d30b99267d24f3ea0924c9c0d8811542548e6079134b",
+    "sideColors": "OOOGBGRGRBRB"
+  },
+  {
+    "category": "PLL",
+    "file": "public/images/pll/Ub-Perm.png",
+    "sourceFile": "PLL - Ub perm.png",
+    "sourceSha256": "dbda3555d0d9b6410bbe54392f3fcf93a25be8bb153d00fb5d8f927a681f35c1",
+    "rotationClockwise": 0,
+    "outputSha256": "79b844174129a371987098acfcd6f05dae88296719bb1586cf57bd9a6010a222",
+    "sideColors": "OOOGRGRBRBGB"
+  },
+  {
+    "category": "PLL",
+    "file": "public/images/pll/V-Perm.png",
+    "sourceFile": "PLL - V perm.png",
+    "sourceSha256": "34eca6b38e9ab2bb2a3ada1c1bdafa01691bb720aa2c4fcbbcbae3b7a2272094",
+    "rotationClockwise": 0,
+    "outputSha256": "89a9f1b4f3491116f5c02fafca2081e3f0cb7e689f11530f301570bb3888ce5e",
+    "sideColors": "RGOGOBRROGBB"
+  },
+  {
+    "category": "PLL",
+    "file": "public/images/pll/Y-Perm.png",
+    "sourceFile": "PLL - Y perm.png",
+    "sourceSha256": "eaf0d95f1e194a0f9ac291368c3df03c451e31cee603c79f350575ed9b5f2316",
+    "rotationClockwise": 0,
+    "outputSha256": "c9cf35466409960462f14cafb4b1a6ebb565b3e34422b7a3960297efcca322bb",
+    "sideColors": "RBOGGBRROGOB"
+  },
+  {
+    "category": "PLL",
+    "file": "public/images/pll/Z-Perm.png",
+    "sourceFile": "PLL - Z perm.png",
+    "sourceSha256": "deb034c51555804b362c657a88cf532b4f62d310ddce1660c7dcb9e453093231",
+    "rotationClockwise": 0,
+    "outputSha256": "0ef1ad0311b6d8044ebf10930c5f7a52e3f25631bd548afa18ab96a2d3fa38c7",
+    "sideColors": "RGRBOBOBOGRG"
+  }
+]

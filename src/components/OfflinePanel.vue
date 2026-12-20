@@ -44,7 +44,7 @@ onUnmounted(() => window.clearInterval(interval))
 <template>
   <section class="guide-section" aria-labelledby="offline-title">
     <h2 id="offline-title">離線使用</h2>
-    <p>下載完整網站及原始情境圖片（約 5 MB），沒有網路時仍可查公式、計時、訓練和備份資料。</p>
+    <p>下載完整網站及情境圖片（約 4 MB），沒有網路時仍可查公式、計時、訓練和備份資料。</p>
     <p>僅限目前瀏覽器與網址。資源會保留在此裝置；清除網站資料可能移除離線檔案與紀錄。</p>
     <p v-if="state === 'ready'" role="status">離線資源已就緒。</p>
     <p v-else-if="state === 'unsupported'">目前環境不支援離線下載，請使用 HTTPS 正式網站。</p>
